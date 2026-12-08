@@ -44,6 +44,25 @@ const TPUI = {
                             </button>
                         </div>
                     </div>
+                    <!-- TARIKH KHAS -->
+                    <div class="mt-4 pt-3 border-t border-blue-200">
+                        <label class="block text-sm font-medium mb-1">Tarikh Khas (dibenarkan walaupun hari bekerja)</label>
+                        <div class="flex flex-wrap gap-2 items-end">
+                            <div>
+                                <span class="block text-xs text-gray-600">Tarikh Mula</span>
+                                <input id="tp-ov-start" type="date" class="border rounded px-3 py-2">
+                            </div>
+                            <div>
+                                <span class="block text-xs text-gray-600">Tarikh Akhir</span>
+                                <input id="tp-ov-end" type="date" class="border rounded px-3 py-2">
+                            </div>
+                            <button id="tp-ov-add" type="button" class="px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                                <i class="fas fa-plus mr-1"></i> Tambah
+                            </button>
+                        </div>
+                        <div id="tp-ov-list" class="mt-2 text-sm"></div>
+                        <p class="text-xs text-gray-600 mt-1">Tekan <strong>Simpan Tetapan</strong> selepas tambah/padam tarikh khas.</p>
+                    </div>
                     <div id="tp-config-status" class="mt-2 text-sm"></div>
                 </div>
 
@@ -88,6 +107,7 @@ const TPUI = {
         document.getElementById('tp-select-all').onclick = () => this.selectAll();
         document.getElementById('tp-approve').onclick = () => this.approveSelected();
         document.getElementById('tp-save-config').onclick = () => this.saveConfig();
+        document.getElementById('tp-ov-add').onclick = () => this.addOverride();
         
         // Load data
         this.loadConfig();
@@ -126,11 +146,74 @@ const TPUI = {
                     '<span class="text-green-600"><i class="fas fa-check-circle"></i> Tarikh semasa: ' + res.value + '</span>';
             } else {
                 document.getElementById('tp-config-status').innerHTML = 
-                    '<span class="text-gray-600"><i class="fas fa-info-circle"></i> Tiada tarikh ditetapkan</span>';
+                                        '<span class="text-gray-600"><i class="fas fa-info-circle"></i> Tiada tarikh ditetapkan</span>';
             }
+
+            // Tarikh khas
+            const ov = await Util.postJSON({
+                type: 'getConfig',
+                payload: { key: 'OVERRIDE_DATES' }
+            });
+            this.overrideRanges = this.parseOverride(ov.ok ? ov.value : '');
+            this.renderOverrideList();
         } catch (err) {
             console.error('Failed to load config:', err);
         }
+    },
+
+    // ---------- TARIKH KHAS ----------
+    overrideRanges: [],
+
+    parseOverride: function (str) {
+        if (!str) return [];
+        return String(str).split(',')
+            .map(p => p.trim().split(':'))
+            .filter(p => /^\d{4}-\d{2}-\d{2}$/.test(p[0]))
+            .map(p => ({ start: p[0], end: p[1] || p[0] }));
+    },
+
+    addOverride: function () {
+        const start = document.getElementById('tp-ov-start').value;
+        const end = document.getElementById('tp-ov-end').value || start;
+
+        if (!start) return notify.warning('Sila pilih Tarikh Mula.');
+        if (end < start) return notify.warning('Tarikh Akhir mesti sama atau selepas Tarikh Mula.');
+
+        this.overrideRanges.push({ start, end });
+        this.overrideRanges.sort((a, b) => a.start.localeCompare(b.start));
+        this.renderOverrideList();
+
+        document.getElementById('tp-ov-start').value = '';
+        document.getElementById('tp-ov-end').value = '';
+    },
+
+    removeOverride: function (idx) {
+        this.overrideRanges.splice(idx, 1);
+        this.renderOverrideList();
+    },
+
+    renderOverrideList: function () {
+        const el = document.getElementById('tp-ov-list');
+        if (!el) return;
+
+        if (!this.overrideRanges.length) {
+            el.innerHTML = '<span class="text-gray-600"><i class="fas fa-info-circle"></i> Tiada tarikh khas</span>';
+            return;
+        }
+
+        el.innerHTML = this.overrideRanges.map((r, i) => `
+            <div class="flex items-center gap-2 py-1">
+                <i class="fas fa-calendar-day text-blue-600"></i>
+                <span>${Util.formatMalayDate(r.start)}${r.end !== r.start ? ' – ' + Util.formatMalayDate(r.end) : ''}</span>
+                <button type="button" class="tp-ov-del px-2 text-red-600 hover:text-red-800" data-idx="${i}" title="Padam">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        `).join('');
+
+        el.querySelectorAll('.tp-ov-del').forEach(btn => {
+            btn.onclick = () => this.removeOverride(parseInt(btn.dataset.idx, 10));
+        });
     },
 
     saveConfig: async function() {
@@ -156,6 +239,21 @@ const TPUI = {
         
         if (!res.ok) {
             return Util.toast(res.message || 'Gagal simpan tetapan', 'error');
+        }
+
+        // Simpan tarikh khas
+        const ovValue = this.overrideRanges.map(r => r.start + ':' + r.end).join(',');
+        const resOv = await Util.postJSON({
+            type: 'setConfig',
+            authToken: token,
+            payload: {
+                key: 'OVERRIDE_DATES',
+                value: ovValue
+            }
+        });
+
+        if (!resOv.ok) {
+            return Util.toast(resOv.message || 'Gagal simpan tarikh khas', 'error');
         }
         
         Util.toast('✓ Tetapan berjaya disimpan!', 'success');
