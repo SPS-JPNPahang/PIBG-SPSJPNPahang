@@ -243,12 +243,25 @@ const FormUI = {
 
     },
     
-    populateYearDropdown: function() {
+        populateYearDropdown: async function() {
         const yearSelect = document.getElementById('f-tahun');
-        const currentYear = new Date().getFullYear();
+        let startYear = new Date().getFullYear(); // fallback jika takwim tiada
+
+        // Tahun bermula ikut takwim (SCHOOL_START_DATE: yyyy-MM-dd)
+        try {
+            const res = await Util.postJSON({
+                type: 'getConfig',
+                payload: { key: 'SCHOOL_START_DATE' }
+            });
+            if (res.ok && res.value && /^\d{4}/.test(String(res.value))) {
+                startYear = parseInt(String(res.value).substring(0, 4), 10);
+            }
+        } catch (err) {
+            console.error('Year dropdown config error:', err);
+        }
         
         for (let i = 0; i < 5; i++) {
-            const year = currentYear + i;
+            const year = startYear + i;
             const option = document.createElement('option');
             option.value = year;
             option.textContent = year;
@@ -330,18 +343,28 @@ const FormUI = {
             min: minDate.toISOString().split('T')[0],
             max: maxDate.toISOString().split('T')[0]
         });
-        // ===== OVERRIDE TARIKH KHAS (2026 SAHAJA) =====
-        const overrideRanges2026 = [
-            { start: '2026-02-16', end: '2026-02-20' },
-            { start: '2026-03-19', end: '2026-03-29' }
-        ];
+                // ===== OVERRIDE TARIKH KHAS (dari Tetapan Sistem TP) =====
+        // Format OVERRIDE_DATES: "YYYY-MM-DD:YYYY-MM-DD,YYYY-MM-DD:YYYY-MM-DD"
+        let overrideRanges = [];
+        try {
+            const ovRes = await Util.postJSON({
+                type: 'getConfig',
+                payload: { key: 'OVERRIDE_DATES' }
+            });
+            if (ovRes.ok && ovRes.value) {
+                overrideRanges = String(ovRes.value).split(',')
+                    .map(p => p.trim().split(':'))
+                    .filter(p => /^\d{4}-\d{2}-\d{2}$/.test(p[0]))
+                    .map(p => ({ start: p[0], end: p[1] || p[0] }));
+            }
+            console.log('Override dates:', overrideRanges);
+        } catch (err) {
+            console.error('Override config error:', err);
+        }
 
         function isOverrideDate(date) {
-            const y = date.getFullYear();
-            if (y !== 2026) return false;
-
-            const d = date.toISOString().split('T')[0];
-            return overrideRanges2026.some(r => d >= r.start && d <= r.end);
+            const d = Util.formatDate(date); // YYYY-MM-DD (waktu tempatan)
+            return overrideRanges.some(r => d >= r.start && d <= r.end);
         }
 
         flatpickr("#f-tarikhmat", {
