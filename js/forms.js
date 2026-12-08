@@ -589,7 +589,7 @@ const FormUI = {
                         </li>
                         <li class="flex items-start gap-2">
                             <span class="font-bold">2.</span>
-                            <span>Emel pengesahan akan dihantar ke <strong>${email}</strong></span>
+                            <span>Emel akan dihantar ke <strong>${email}</strong> apabila permohonan berstatus Query atau LULUS</span>
                         </li>
                         <li class="flex items-start gap-2">
                             <span class="font-bold">3.</span>
