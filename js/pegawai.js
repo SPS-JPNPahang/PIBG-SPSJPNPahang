@@ -354,6 +354,7 @@ const PegawaiUI = {
               <h4 class="font-semibold mb-2">Dokumen Permohonan</h4>
               <div class="space-y-1">
                 ${app.FileSuratPermohonan ? `<div><a href="${app.FileSuratPermohonan}" target="_blank" class="text-blue-600 hover:underline"><i class="fas fa-file-pdf"></i> Surat Permohonan</a></div>` : ''}
+                ${app.FileBorangPermohonan ? `<div><a href="${app.FileBorangPermohonan}" target="_blank" class="text-blue-600 hover:underline"><i class="fas fa-file-pdf"></i> Borang Permohonan</a></div>` : ''}
                 ${app.FileMinitMesyJK ? `<div><a href="${app.FileMinitMesyJK}" target="_blank" class="text-blue-600 hover:underline"><i class="fas fa-file-pdf"></i> Minit Mesyuarat JK</a></div>` : ''}
                 ${app.FileKertasCadangan ? `<div><a href="${app.FileKertasCadangan}" target="_blank" class="text-blue-600 hover:underline"><i class="fas fa-file-pdf"></i> Kertas Cadangan</a></div>` : ''}
               </div>
