@@ -175,6 +175,11 @@ const SemakUI = {
                 <i class="fas fa-file-pdf"></i>
                 <span>Surat Permohonan</span>
               </a>` : ''}
+              ${data.FileBorangPermohonan ? `
+              <a href="${data.FileBorangPermohonan}" target="_blank" class="flex items-center gap-2 text-blue-600 hover:text-blue-800 hover:underline">
+                <i class="fas fa-file-pdf"></i>
+                <span>Borang Permohonan</span>
+              </a>` : ''}
               ${data.FileMinitMesyJK ? `
               <a href="${data.FileMinitMesyJK}" target="_blank" class="flex items-center gap-2 text-blue-600 hover:text-blue-800 hover:underline">
                 <i class="fas fa-file-pdf"></i>
