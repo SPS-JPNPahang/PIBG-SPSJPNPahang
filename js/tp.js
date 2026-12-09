@@ -299,6 +299,7 @@ const TPUI = {
             const status = r["Status"];
 
             const surat = r["FileSuratPermohonan"];
+            const borang = r["FileBorangPermohonan"];
             const minit = r["FileMinitMesyJK"];
             const kertas = r["FileKertasCadangan"];
 
@@ -315,6 +316,7 @@ const TPUI = {
                     </td>
                     <td class="py-2 px-2">
                         <a href="${surat}" class="text-blue-600 underline text-xs" target="_blank">Surat</a> |
+                        <a href="${borang}" class="text-blue-600 underline text-xs" target="_blank">Borang</a> |
                         <a href="${minit}" class="text-blue-600 underline text-xs" target="_blank">Minit</a> |
                         <a href="${kertas}" class="text-blue-600 underline text-xs" target="_blank">Kertas</a>
                     </td>
