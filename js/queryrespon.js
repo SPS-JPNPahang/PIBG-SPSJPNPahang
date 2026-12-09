@@ -218,6 +218,20 @@ const QueryResponUI = {
               />
             </div>
 
+            
+            <!-- Borang Permohonan -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                Borang Permohonan (PDF)
+              </label>
+              <input
+                type="file"
+                id="qr-borang"
+                accept="application/pdf"
+                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-yellow-100 file:text-yellow-700 hover:file:bg-yellow-200"
+              />
+            </div>
+
             <!-- Minit Mesyuarat -->
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-2">
@@ -279,11 +293,12 @@ const QueryResponUI = {
    */
   submitResponse: async function(schoolCode) {
     const fSurat = document.getElementById('qr-surat').files[0];
+    const fBorang = document.getElementById('qr-borang').files[0];
     const fMinit = document.getElementById('qr-minit').files[0];
     const fKertas = document.getElementById('qr-kertas').files[0];
 
     // Validate: at least one file must be uploaded
-    if (!fSurat && !fMinit && !fKertas) {
+    if (!fSurat && !fBorang && !fMinit && !fKertas) {
       return notify.warning('Sila upload sekurang-kurangnya SATU dokumen untuk kemaskini permohonan.');
     }
 
@@ -296,7 +311,7 @@ const QueryResponUI = {
       const MAX_BYTES = 20 * 1024 * 1024; // 20 MB
       const tooLarge = (file) => file && file.size && file.size > MAX_BYTES;
 
-      if (tooLarge(fSurat) || tooLarge(fMinit) || tooLarge(fKertas)) {
+      if (tooLarge(fSurat) || tooLarge(fBorang) || tooLarge(fMinit) || tooLarge(fKertas)) {
         notify.dismissLoading();
         return notify.error('Salah satu fail lebih besar daripada had 20MB. Sila compress atau gunakan fail lebih kecil.');
       }
@@ -349,6 +364,10 @@ const QueryResponUI = {
       if (fSurat) {
         const b = await _getPureBase64(fSurat);
         if (b) filesBase64.surat = { name: fSurat.name, data: b };
+      }
+      if (fBorang) {
+        const b = await _getPureBase64(fBorang);
+        if (b) filesBase64.borang = { name: fBorang.name, data: b };
       }
       if (fMinit) {
         const b = await _getPureBase64(fMinit);
