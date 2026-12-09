@@ -193,17 +193,21 @@ const FormUI = {
                         Muat Naik Dokumen (PDF sahaja) <span class="text-red-500">*</span>
                     </h3>
                     <p class="text-sm text-gray-600 mb-3">* Setiap fail disarankan tidak melebihi <strong>3MB</strong>.</p>
-                    <div class="grid md:grid-cols-3 gap-4">
+                                        <div class="grid md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-sm font-medium mb-1">1. Surat & Borang Permohonan</label>
+                            <label class="block text-sm font-medium mb-1">1. Surat Permohonan</label>
                             <input id="f-surat" type="file" accept="application/pdf" class="w-full text-sm border border-gray-300 rounded-lg p-2">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">2. Minit Mesyuarat JK</label>
+                            <label class="block text-sm font-medium mb-1">2. Borang Permohonan</label>
+                            <input id="f-borang" type="file" accept="application/pdf" class="w-full text-sm border border-gray-300 rounded-lg p-2">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">3. Minit Mesyuarat JK</label>
                             <input id="f-minit" type="file" accept="application/pdf" class="w-full text-sm border border-gray-300 rounded-lg p-2">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">3. Kertas Cadangan</label>
+                            <label class="block text-sm font-medium mb-1">4. Kertas Cadangan</label>
                             <input id="f-kertas" type="file" accept="application/pdf" class="w-full text-sm border border-gray-300 rounded-lg p-2">
                         </div>
                     </div>
@@ -224,7 +228,7 @@ const FormUI = {
 
         document.getElementById("btn-hantar").onclick = () => this.submitForm();
         // Warning jika fail melebihi 3MB (tetapi masih dibenarkan)
-['f-surat','f-minit','f-kertas'].forEach(id => {
+    ['f-surat','f-borang','f-minit','f-kertas'].forEach(id => {
     const input = document.getElementById(id);
     if (!input) return;
 
@@ -460,6 +464,7 @@ const FormUI = {
     const penghubung = document.getElementById("f-penghubung").value.trim();
     const telefon = document.getElementById("f-telefon").value.trim();
     const fSurat = document.getElementById("f-surat").files[0];
+    const fBorang = document.getElementById("f-borang").files[0];
     const fMinit = document.getElementById("f-minit").files[0];
     const fKertas = document.getElementById("f-kertas").files[0];
 
@@ -471,8 +476,8 @@ const FormUI = {
     if (!bmat || parseInt(bmat) < 1) {
         return notify.error("Sila masukkan Bilangan MAT (nombor positif)");
     }
-    if (!fSurat || !fMinit || !fKertas) {
-        return notify.error("Ketiga-tiga dokumen PDF (Surat, Minit, Kertas Cadangan) mesti dimuat naik");
+    if (!fSurat || !fBorang || !fMinit || !fKertas) {
+        return notify.error("Keempat-empat dokumen PDF (Surat, Borang, Minit, Kertas Cadangan) mesti dimuat naik");
     }
 
     const loadingEl = document.getElementById('loading-overlay');
@@ -482,6 +487,7 @@ const FormUI = {
     try {
         // ambil base64 object dengan Util.fileToBase64 (yang return {name,type,data})
         const suratObj = await Util.fileToBase64(fSurat);
+        const borangObj = await Util.fileToBase64(fBorang);
         const minitObj = await Util.fileToBase64(fMinit);
         const kertasObj = await Util.fileToBase64(fKertas);
 
@@ -494,10 +500,12 @@ const FormUI = {
         };
 
         const bSurat = normalizeBase64(suratObj);
+        const bBorang = normalizeBase64(borangObj);
         const bMinit = normalizeBase64(minitObj);
         const bKertas = normalizeBase64(kertasObj);
 
         const namaSurat = (suratObj && suratObj.name) ? suratObj.name : 'SuratPermohonan.pdf';
+        const namaBorang = (borangObj && borangObj.name) ? borangObj.name : 'BorangPermohonan.pdf';
         const namaMinit = (minitObj && minitObj.name) ? minitObj.name : 'MinitMesyuaratJK.pdf';
         const namaKertas = (kertasObj && kertasObj.name) ? kertasObj.name : 'KertasCadangan.pdf';
 
@@ -537,6 +545,7 @@ const FormUI = {
             },
             filesBase64: {
                 suratRasmi: { name: namaSurat, data: bSurat },
+                borangPermohonan: { name: namaBorang, data: bBorang },
                 minitMesyuarat: { name: namaMinit, data: bMinit },
                 kertasCadangan: { name: namaKertas, data: bKertas }
             }
@@ -635,7 +644,7 @@ resetAllFields: function() {
     });
     
     // Reset file inputs
-    const fileInputs = ['f-surat', 'f-minit', 'f-kertas'];
+    const fileInputs = ['f-surat', 'f-borang', 'f-minit', 'f-kertas'];
     fileInputs.forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = '';
