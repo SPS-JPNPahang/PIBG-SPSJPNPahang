@@ -39,190 +39,156 @@ const FormUI = {
 
     renderForm: function () {
         document.getElementById("form-container").innerHTML = `
-            <div class="space-y-6">
+            <div>
 
-                <!-- Maklumat Sekolah -->
-                <div class="bg-blue-50 p-4 rounded-lg">
-                    <h3 class="font-semibold text-lg mb-3 flex items-center">
-                        <i class="fas fa-school text-blue-600 mr-2"></i>
-                        Maklumat Sekolah
-                    </h3>
-                    <div class="grid md:grid-cols-2 gap-4">
+                <!-- 1. Maklumat Sekolah -->
+                <section class="p-card">
+                    <div class="p-sec"><span class="p-num">1</span><h3>Maklumat Sekolah</h3></div>
+                    <div class="p-grid">
                         <div>
-                            <label class="block text-sm font-medium mb-1">Kod Sekolah <span class="text-red-500">*</span></label>
-                            <input id="f-kod" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500" 
-                                   placeholder="Contoh: CBA0001" maxlength="7" style="text-transform: uppercase;">
-                            <p class="text-xs text-gray-600 mt-1">Masukkan kod sekolah anda</p>
+                            <label for="f-kod">Kod Sekolah <span class="p-req">*</span></label>
+                            <input id="f-kod" placeholder="Contoh: CBA0001" maxlength="7" style="text-transform: uppercase;">
+                            <p class="p-hint">Masukkan kod sekolah anda</p>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">Emel Sekolah <span class="text-red-500">*</span></label>
-                            <input id="f-email" type="email" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500" 
-                                   placeholder="sekolah@moe.edu.my">
-                        </div>
-                        
-                        <!-- Auto-filled fields -->
-                        <div>
-                            <label class="block text-sm font-medium mb-1">Nama Sekolah</label>
-                            <input id="f-nama-sekolah" readonly class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-50 text-gray-700" 
-                                   placeholder="(Auto-fill)">
+                            <label for="f-email">Emel Sekolah <span class="p-req">*</span></label>
+                            <input id="f-email" type="email" placeholder="sekolah@moe.edu.my">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">Kategori</label>
-                            <input id="f-kategori" readonly class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-50 text-gray-700" 
-                                   placeholder="(Auto-fill)">
+                            <label for="f-nama-sekolah">Nama Sekolah</label>
+                            <input id="f-nama-sekolah" readonly placeholder="(Auto-fill)">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">Daerah</label>
-                            <input id="f-daerah" readonly class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-50 text-gray-700" 
-                                   placeholder="(Auto-fill)">
+                            <label for="f-kategori">Kategori</label>
+                            <input id="f-kategori" readonly placeholder="(Auto-fill)">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">Poskod</label>
-                            <input id="f-poskod" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500" 
-                                   placeholder="Cth: 24500">
+                            <label for="f-daerah">Daerah</label>
+                            <input id="f-daerah" readonly placeholder="(Auto-fill)">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">Tahun <span class="text-red-500">*</span></label>
-                            <select id="f-tahun" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500" required>
+                            <label for="f-poskod">Poskod</label>
+                            <input id="f-poskod" placeholder="Cth: 24500">
+                        </div>
+                        <div>
+                            <label for="f-tahun">Tahun <span class="p-req">*</span></label>
+                            <select id="f-tahun" required>
                                 <option value="">-- Pilih Tahun --</option>
                             </select>
                         </div>
                     </div>
-                </div>
+                </section>
 
-                <!-- Maklumat Surat Permohonan -->
-                <div class="bg-green-50 p-4 rounded-lg">
-                    <h3 class="font-semibold text-lg mb-3 flex items-center">
-                        <i class="fas fa-envelope text-green-600 mr-2"></i>
-                        Maklumat Surat Permohonan
-                    </h3>
-                    <div class="grid md:grid-cols-2 gap-4">
+                <!-- 2. Maklumat Surat Permohonan -->
+                <section class="p-card">
+                    <div class="p-sec alt"><span class="p-num">2</span><h3>Maklumat Surat Permohonan</h3></div>
+                    <div class="p-grid">
                         <div>
-                            <label class="block text-sm font-medium mb-1">No. Rujukan Surat <span class="text-red-500">*</span></label>
-                            <input id="f-rujukan" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-500" 
-                                   placeholder="Contoh: PIBG/001/2025">
+                            <label for="f-rujukan">No. Rujukan Surat <span class="p-req">*</span></label>
+                            <input id="f-rujukan" placeholder="Contoh: PIBG/001/2025">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">Tarikh Surat <span class="text-red-500">*</span></label>
-                            <input id="f-tarikhsurat" type="date" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-500">
+                            <label for="f-tarikhsurat">Tarikh Surat <span class="p-req">*</span></label>
+                            <input id="f-tarikhsurat" type="date">
                         </div>
                     </div>
-                </div>
+                </section>
 
-                <!-- Maklumat Permohonan MAT -->
-                <div class="bg-purple-50 p-4 rounded-lg">
-                    <h3 class="font-semibold text-lg mb-3 flex items-center">
-                        <i class="fas fa-calendar-alt text-purple-600 mr-2"></i>
-                        Maklumat Permohonan MAT
-                    </h3>
-                    <div class="grid md:grid-cols-2 gap-4">
+                <!-- 3. Maklumat Permohonan MAT -->
+                <section class="p-card">
+                    <div class="p-sec"><span class="p-num">3</span><h3>Maklumat Permohonan MAT</h3></div>
+                    <div class="p-grid">
                         <div>
-                            <label class="block text-sm font-medium mb-1">Tarikh Permohonan</label>
-                            <input id="f-tarikhpermohonan" type="text" readonly class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-50 text-gray-700 font-semibold" value="">
-                            <p class="text-xs text-gray-600 mt-1">📅 Tarikh permohonan (automatik)</p>
+                            <label for="f-tarikhpermohonan">Tarikh Permohonan</label>
+                            <input id="f-tarikhpermohonan" type="text" readonly value="" style="font-weight: 700;">
+                            <p class="p-hint">Tarikh permohonan (automatik)</p>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">Tarikh Cadangan MAT <span class="text-red-500">*</span></label>
-                            <input id="f-tarikhmat" type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-purple-500" placeholder="Klik untuk pilih tarikh" readonly>
-                            <p class="text-xs text-gray-600 mt-1">
-                                ⚠️ Mesti 30 hari sebelum tarikh MAT<br>
-                                ⚠️ Dalam 90 hari dari tarikh buka sekolah<br>
-                                ⚠️ Hanya Sabtu (minggu genap) atau Ahad
+                            <label for="f-tarikhmat">Tarikh Cadangan MAT <span class="p-req">*</span></label>
+                            <input id="f-tarikhmat" type="text" placeholder="Klik untuk pilih tarikh" readonly>
+                            <p class="p-hint">
+                                Mesti 30 hari sebelum tarikh MAT<br>
+                                Dalam 90 hari dari tarikh buka sekolah<br>
+                                Hanya Sabtu (minggu genap) atau Ahad
                             </p>
                         </div>
-                        <!-- BMAT (Bilangan MAT) -->
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">
-                                Bilangan Mesyuarat Agung Tahunan (BMAT) <span class="text-red-500">*</span>
-                            </label>
-                            <input 
-                                type="number" 
-                                id="bmat" 
-                                min="1" 
-                                max="999"
-                                placeholder="Contoh: 45"
-                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                                required
-                            >
-                            <p class="mt-1 text-sm text-gray-500">Masukkan nombor sahaja (cth: 45)</p>
+                            <label for="bmat">Bilangan Mesyuarat Agung Tahunan (BMAT) <span class="p-req">*</span></label>
+                            <input type="number" id="bmat" min="1" max="999" placeholder="Contoh: 45" required>
+                            <p class="p-hint">Masukkan nombor sahaja (cth: 45)</p>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">Masa MAT <span class="text-red-500">*</span></label>
-                            <input id="f-masamat" type="time" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-purple-500">
+                            <label for="f-masamat">Masa MAT <span class="p-req">*</span></label>
+                            <input id="f-masamat" type="time">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">Tempat MAT <span class="text-red-500">*</span></label>
-                            <input id="f-tempatmat" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-purple-500" 
-                                   placeholder="Contoh: Dewan Sekolah">
+                            <label for="f-tempatmat">Tempat MAT <span class="p-req">*</span></label>
+                            <input id="f-tempatmat" placeholder="Contoh: Dewan Sekolah">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">Nama Perasmi <span class="text-red-500">*</span></label>
-                            <input id="f-perasmi" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-purple-500">
+                            <label for="f-perasmi">Nama Perasmi <span class="p-req">*</span></label>
+                            <input id="f-perasmi">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">Jawatan Perasmi <span class="text-red-500">*</span></label>
-                            <input id="f-jawatan" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-purple-500" 
-                                   placeholder="Contoh: Pengarah JPN Pahang">
+                            <label for="f-jawatan">Jawatan Perasmi <span class="p-req">*</span></label>
+                            <input id="f-jawatan" placeholder="Contoh: Pengarah JPN Pahang">
                         </div>
                     </div>
-                </div>
+                </section>
 
-                <!-- Maklumat Penghubung -->
-                <div class="bg-yellow-50 p-4 rounded-lg">
-                    <h3 class="font-semibold text-lg mb-3 flex items-center">
-                        <i class="fas fa-user text-yellow-600 mr-2"></i>
-                        Maklumat Penghubung
-                    </h3>
-                    <div class="grid md:grid-cols-2 gap-4">
+                <!-- 4. Maklumat Penghubung -->
+                <section class="p-card">
+                    <div class="p-sec alt"><span class="p-num">4</span><h3>Maklumat Penghubung</h3></div>
+                    <div class="p-grid">
                         <div>
-                            <label class="block text-sm font-medium mb-1">Nama Penghubung <span class="text-red-500">*</span></label>
-                            <input id="f-penghubung" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-yellow-500">
+                            <label for="f-penghubung">Nama Penghubung <span class="p-req">*</span></label>
+                            <input id="f-penghubung">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">No. Telefon <span class="text-red-500">*</span></label>
-                            <input id="f-telefon" type="tel" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-yellow-500" 
-                                   placeholder="Contoh: 012-3456789">
+                            <label for="f-telefon">No. Telefon <span class="p-req">*</span></label>
+                            <input id="f-telefon" type="tel" placeholder="Contoh: 012-3456789">
                         </div>
                     </div>
-                </div>
+                </section>
 
-                <!-- Dokumen Upload -->
-                <div class="bg-gray-50 p-4 rounded-lg">
-                    <h3 class="font-semibold text-lg mb-3 flex items-center">
-                        <i class="fas fa-file-pdf text-red-600 mr-2"></i>
-                        Muat Naik Dokumen (PDF sahaja) <span class="text-red-500">*</span>
-                    </h3>
-                    <p class="text-sm text-gray-600 mb-3">* Setiap fail disarankan tidak melebihi <strong>3MB</strong>.</p>
-                                        <div class="grid md:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-sm font-medium mb-1">1. Surat Permohonan</label>
-                            <input id="f-surat" type="file" accept="application/pdf" class="w-full text-sm border border-gray-300 rounded-lg p-2">
+                <!-- 5. Dokumen Upload -->
+                <section class="p-card">
+                    <div class="p-sec"><span class="p-num">5</span><h3>Muat Naik Dokumen (PDF sahaja) <span style="color: var(--mustard);">*</span></h3></div>
+                    <p class="p-hint" style="padding: 18px 24px 0; margin: 0;">Setiap fail disarankan tidak melebihi <strong>3MB</strong>.</p>
+                    <div class="p-docs">
+                        <div class="p-doc">
+                            <span class="p-docnum">01</span>
+                            <label for="f-surat"><strong>Surat Permohonan</strong></label>
+                            <input id="f-surat" type="file" accept="application/pdf">
                         </div>
-                        <div>
-                            <label class="block text-sm font-medium mb-1">2. Borang Permohonan</label>
-                            <input id="f-borang" type="file" accept="application/pdf" class="w-full text-sm border border-gray-300 rounded-lg p-2">
+                        <div class="p-doc">
+                            <span class="p-docnum">02</span>
+                            <label for="f-borang"><strong>Borang Permohonan</strong></label>
+                            <input id="f-borang" type="file" accept="application/pdf">
                         </div>
-                        <div>
-                            <label class="block text-sm font-medium mb-1">3. Minit Mesyuarat JK</label>
-                            <input id="f-minit" type="file" accept="application/pdf" class="w-full text-sm border border-gray-300 rounded-lg p-2">
+                        <div class="p-doc">
+                            <span class="p-docnum">03</span>
+                            <label for="f-minit"><strong>Minit Mesyuarat JK</strong></label>
+                            <input id="f-minit" type="file" accept="application/pdf">
                         </div>
-                        <div>
-                            <label class="block text-sm font-medium mb-1">4. Kertas Cadangan</label>
-                            <input id="f-kertas" type="file" accept="application/pdf" class="w-full text-sm border border-gray-300 rounded-lg p-2">
+                        <div class="p-doc">
+                            <span class="p-docnum">04</span>
+                            <label for="f-kertas"><strong>Kertas Cadangan</strong></label>
+                            <input id="f-kertas" type="file" accept="application/pdf">
                         </div>
                     </div>
-                </div>
+                </section>
 
                 <!-- Submit Button -->
-                <div class="flex justify-end">
-                    <button id="btn-hantar" class="btn-primary px-8 py-3 rounded-lg font-semibold flex items-center gap-2 bg-blue-600 text-white hover:bg-blue-700">
+                <div style="display: flex; justify-content: flex-end; margin-top: 24px;">
+                    <button id="btn-hantar" type="button" class="p-btn navy">
                         <i class="fas fa-paper-plane"></i>
                         Hantar Permohonan
                     </button>
                 </div>
 
                 <!-- Result -->
-                <div id="form-result" class="mt-4"></div>
+                <div id="form-result" style="margin-top: 24px;"></div>
             </div>
         `;
 
@@ -234,6 +200,8 @@ const FormUI = {
 
     input.addEventListener('change', () => {
         const file = input.files[0];
+        const tile = input.closest('.p-doc');
+        if (tile) tile.classList.toggle('done', !!file);
         if (!file) return;
 
         if (file.size > 3 * 1024 * 1024) {
@@ -558,66 +526,47 @@ const FormUI = {
         notify.successWithRef(kod, res.reqId);
 
         document.getElementById("form-result").innerHTML = `
-            <div class="p-6 bg-green-50 border-2 border-green-400 rounded-lg shadow-lg mb-6">
-                <div class="flex items-center gap-3 mb-4">
-                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #10b981, #34d399); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                        <i class="fas fa-check text-white text-3xl"></i>
+            <section class="p-card" style="max-width: 720px; margin: 0 auto;">
+                <div style="padding: 28px 32px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; border-bottom: 2px solid var(--ink);">
+                    <div style="width: 64px; height: 64px; flex: none; background: var(--green); border: 2px solid var(--ink); border-radius: 50%; box-shadow: 3px 3px 0 var(--ink); display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-check" style="color: var(--card); font-size: 28px;"></i>
                     </div>
-                    <div>
-                        <h4 class="font-bold text-xl text-green-800">Permohonan Berjaya Dihantar!</h4>
-                        <p class="text-sm text-green-700">Permohonan anda telah diterima untuk semakan</p>
-                    </div>
-                </div>
-                
-                <div class="bg-white p-5 rounded-lg border-2 border-green-200 mb-4">
-                    <div class="grid gap-3">
-                        <div class="flex justify-between items-center py-2 border-b">
-                            <span class="font-semibold text-gray-700">ID Permohonan:</span>
-                            <span class="font-mono font-bold text-2xl text-blue-600">${res.reqId}</span>
-                        </div>
-                        <div class="flex justify-between items-center py-2 border-b">
-                            <span class="font-semibold text-gray-700">Kod Sekolah:</span>
-                            <span class="font-mono font-bold text-lg text-gray-800">${kod}</span>
-                        </div>
-                        <div class="flex justify-between items-center py-2">
-                            <span class="font-semibold text-gray-700">Status:</span>
-                            <span class="px-4 py-1 bg-blue-100 text-blue-800 rounded-full font-semibold text-sm">BARU - Menunggu Semakan</span>
-                        </div>
+                    <div style="flex: 1 1 280px;">
+                        <h4 class="p-title" style="font-size: 28px;">Permohonan Berjaya Dihantar!</h4>
+                        <p class="p-sub" style="margin-top: 4px;">Permohonan anda telah diterima untuk semakan</p>
                     </div>
                 </div>
-                
-                <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500 mb-4">
-                    <h5 class="font-bold text-blue-900 mb-2 flex items-center gap-2">
-                        <i class="fas fa-info-circle"></i>
-                        Langkah Seterusnya
-                    </h5>
-                    <ul class="text-sm text-blue-800 space-y-2 ml-6">
-                        <li class="flex items-start gap-2">
-                            <span class="font-bold">1.</span>
-                            <span>Simpan <strong>ID Permohonan</strong> dan <strong>Kod Sekolah</strong> untuk rujukan</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="font-bold">2.</span>
-                            <span>Emel akan dihantar ke <strong>${email}</strong> apabila permohonan berstatus Query atau LULUS</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="font-bold">3.</span>
-                            <span>Anda boleh semak status permohonan menggunakan tab <strong>"Semakan"</strong></span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="font-bold">4.</span>
-                            <span>Permohonan akan disemak dalam tempoh <strong>3-5 hari bekerja</strong></span>
-                        </li>
-                    </ul>
+
+                <div style="padding: 8px 32px 16px;">
+                    <div class="p-row">
+                        <span class="p-k">ID Permohonan</span>
+                        <span style="font-family: var(--font-head); font-weight: 900; font-size: 28px; color: var(--navy);">${res.reqId}</span>
+                    </div>
+                    <div class="p-row">
+                        <span class="p-k">Kod Sekolah</span>
+                        <span style="font-family: var(--font-head); font-weight: 800; font-size: 20px;">${kod}</span>
+                    </div>
+                    <div class="p-row">
+                        <span class="p-k">Status</span>
+                        <span class="p-badge st-baru">BARU · Menunggu Semakan</span>
+                    </div>
                 </div>
-                
-                <div class="flex gap-3 justify-center">
-                    <button onclick="window.print()" class="px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition flex items-center gap-2">
+
+                <div style="background: var(--cream); border-top: 2px solid var(--ink); padding: 24px 32px;">
+                    <h5 style="margin: 0 0 12px; font-size: 18px;"><i class="fas fa-info-circle"></i> Langkah Seterusnya</h5>
+                    <div class="p-step"><span class="p-stepnum">1</span><span>Simpan <strong>ID Permohonan</strong> dan <strong>Kod Sekolah</strong> untuk rujukan</span></div>
+                    <div class="p-step"><span class="p-stepnum">2</span><span>Emel akan dihantar ke <strong>${email}</strong> apabila permohonan berstatus Query atau LULUS</span></div>
+                    <div class="p-step"><span class="p-stepnum">3</span><span>Anda boleh semak status permohonan menggunakan tab <strong>"Semakan"</strong></span></div>
+                    <div class="p-step"><span class="p-stepnum">4</span><span>Permohonan akan disemak dalam tempoh <strong>3-5 hari bekerja</strong></span></div>
+                </div>
+
+                <div style="border-top: 2px solid var(--ink); padding: 20px 32px; display: flex; justify-content: center;">
+                    <button onclick="window.print()" class="p-btn navy">
                         <i class="fas fa-print"></i>
                         Cetak / Simpan PDF
                     </button>
                 </div>
-            </div>
+            </section>
         `;
 
         // Reset entire form
@@ -649,6 +598,7 @@ resetAllFields: function() {
         const el = document.getElementById(id);
         if (el) el.value = '';
     });
+    document.querySelectorAll('#form-container .p-doc').forEach(d => d.classList.remove('done'));
     
     // Reset flatpickr (date picker)
     const dateInput = document.getElementById('f-tarikhmat');

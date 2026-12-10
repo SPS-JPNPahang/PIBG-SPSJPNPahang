@@ -17,43 +17,46 @@ const PegawaiUI = {
   loadDashboard: async function () {
     const container = document.getElementById('pegawai-dashboard');
     container.innerHTML = `
-      <div class="bg-white p-4 rounded shadow-sm">
-        <div class="flex items-center justify-between mb-4 pb-3 border-b">
-          <div>
-            <h3 class="font-semibold text-lg">Dashboard Pegawai Penyemak</h3>
-            <p class="text-sm text-gray-600">
-              MAKLUMAN : SURAT PERASMI MAT TERKINI → BELUM ADA REKOD
-            </p>
+      <div class="p-card">
+        <div class="p-body">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px;">
+            <div>
+              <p class="p-eyebrow">Pegawai Penyemak</p>
+              <h3 class="p-title" style="font-size:26px;">Dashboard Pegawai Penyemak</h3>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="peg-refresh" class="p-btn sm">
+                <i class="fas fa-sync"></i> Refresh
+              </button>
+              <button id="peg-logout" class="p-btn red sm">
+                <i class="fas fa-sign-out-alt"></i> Logout
+              </button>
+            </div>
           </div>
-          <div class="flex gap-2">
-            <button id="peg-refresh" class="px-3 py-1 border rounded hover:bg-gray-50">
-              <i class="fas fa-sync"></i> Refresh
-            </button>
-            <button id="peg-logout" class="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600">
-              <i class="fas fa-sign-out-alt"></i> Logout
-            </button>
-          </div>
-        </div>
 
-        <!-- 3 TABLES TABS -->
-        <div class="mb-4">
-          <div class="flex gap-2 border-b">
-            <button id="tab-baru" class="table-tab active px-4 py-2 font-medium border-b-2 border-blue-600 text-blue-600">
-              <i class="fas fa-inbox"></i> Permohonan Baru <span id="count-baru" class="ml-1 px-2 py-0.5 bg-blue-100 text-blue-800 rounded-full text-xs">0</span>
+          <div class="p-strip" style="margin-bottom:22px;">
+            <i class="fas fa-bullhorn"></i>
+            <span id="peg-makluman">MAKLUMAN : SURAT PERASMI MAT TERKINI → BELUM ADA REKOD</span>
+          </div>
+
+          <!-- 3 TABLES TABS -->
+          <div class="p-tabs">
+            <button id="tab-baru" class="table-tab p-tab active">
+              <i class="fas fa-inbox"></i> Permohonan Baru <span id="count-baru" class="p-count">0</span>
             </button>
-            <button id="tab-query" class="table-tab px-4 py-2 font-medium border-b-2 border-transparent text-gray-600 hover:text-gray-800">
-              <i class="fas fa-question-circle"></i> Query <span id="count-query" class="ml-1 px-2 py-0.5 bg-yellow-100 text-yellow-800 rounded-full text-xs">0</span>
+            <button id="tab-query" class="table-tab p-tab">
+              <i class="fas fa-question-circle"></i> Query <span id="count-query" class="p-count mustard">0</span>
             </button>
-            <button id="tab-akhir" class="table-tab px-4 py-2 font-medium border-b-2 border-transparent text-gray-600 hover:text-gray-800">
-              <i class="fas fa-check-circle"></i> Selesai <span id="count-akhir" class="ml-1 px-2 py-0.5 bg-green-100 text-green-800 rounded-full text-xs">0</span>
+            <button id="tab-akhir" class="table-tab p-tab">
+              <i class="fas fa-check-circle"></i> Selesai <span id="count-akhir" class="p-count green">0</span>
             </button>
           </div>
-        </div>
 
-        <!-- TABLE CONTENT CONTAINERS -->
-        <div id="table-baru" class="table-content"></div>
-        <div id="table-query" class="table-content hidden"></div>
-        <div id="table-akhir" class="table-content hidden"></div>
+          <!-- TABLE CONTENT CONTAINERS -->
+          <div id="table-baru" class="table-content"></div>
+          <div id="table-query" class="table-content hidden"></div>
+          <div id="table-akhir" class="table-content hidden"></div>
+        </div>
       </div>
     `;
 
@@ -73,13 +76,11 @@ const PegawaiUI = {
   switchTab: function (tabName) {
     // Update tab buttons
     document.querySelectorAll('.table-tab').forEach(btn => {
-      btn.classList.remove('active', 'border-blue-600', 'text-blue-600');
-      btn.classList.add('border-transparent', 'text-gray-600');
+      btn.classList.remove('active');
     });
 
     const activeTab = document.getElementById('tab-' + tabName);
-    activeTab.classList.add('active', 'border-blue-600', 'text-blue-600');
-    activeTab.classList.remove('border-transparent', 'text-gray-600');
+    activeTab.classList.add('active');
 
     // Update content visibility
     document.querySelectorAll('.table-content').forEach(content => {
@@ -122,9 +123,7 @@ const PegawaiUI = {
         ...suratData.filter(x => x.j === maxJ).map(x => x.b)
       );
     
-      const info = document.querySelector(
-        '#pegawai-dashboard .border-b p'
-      );
+      const info = document.getElementById('peg-makluman');
       if (info) {
         info.textContent =
           `MAKLUMAN : SURAT PERASMI MAT TERKINI → JILID ${maxJ} DAN BIL ${maxB}`;
@@ -154,8 +153,8 @@ const PegawaiUI = {
 
     if (!data || data.length === 0) {
       container.innerHTML = `
-        <div class="p-8 text-center text-gray-500">
-          <i class="fas fa-inbox text-4xl mb-2"></i>
+        <div class="p-empty">
+          <i class="fas fa-inbox"></i>
           <p>Tiada permohonan dalam kategori ini.</p>
         </div>
       `;
@@ -163,17 +162,17 @@ const PegawaiUI = {
     }
 
     let html = `
-      <div class="overflow-x-auto">
-        <table class="w-full text-sm border-collapse">
+      <div class="p-table">
+        <table>
           <thead>
-            <tr class="text-left border-b bg-gray-50">
-              <th class="py-2 px-2">ReqID</th>
-              <th class="py-2 px-2">Sekolah</th>
-              <th class="py-2 px-2">Daerah</th>
-              <th class="py-2 px-2">Tarikh MAT</th>
-              ${tableName === 'query' ? '<th class="py-2 px-2">Catatan</th>' : ''}
-              ${tableName === 'akhir' ? '<th class="py-2 px-2">Status</th>' : ''}
-              <th class="py-2 px-2 text-right">Tindakan</th>
+            <tr>
+              <th>ReqID</th>
+              <th>Sekolah</th>
+              <th>Daerah</th>
+              <th>Tarikh MAT</th>
+              ${tableName === 'query' ? '<th>Catatan</th>' : ''}
+              ${tableName === 'akhir' ? '<th>Status</th>' : ''}
+              <th style="text-align:right;">Tindakan</th>
             </tr>
           </thead>
           <tbody>
@@ -189,51 +188,51 @@ const PegawaiUI = {
       const catatan = row.CatatanQuery || '';
 
       html += `
-        <tr class="border-b hover:bg-gray-50">
-          <td class="py-2 px-2 font-mono text-xs">${reqId}</td>
-          <td class="py-2 px-2">
-            <div class="font-medium">${sekolah}</div>
-            <div class="text-xs text-gray-600">${kod}</div>
+        <tr>
+          <td style="font-family:monospace; font-weight:700;">${reqId}</td>
+          <td>
+            <div style="font-weight:700;">${sekolah}</div>
+            <div style="font-size:12px; color:var(--muted);">${kod}</div>
           </td>
-          <td class="py-2 px-2">${daerah}</td>
-          <td class="py-2 px-2">${tarikh}</td>
+          <td>${daerah}</td>
+          <td>${tarikh}</td>
       `;
 
       if (tableName === 'query') {
-        html += `<td class="py-2 px-2 text-xs">${catatan ? catatan.substring(0, 50) + '...' : '-'}</td>`;
+        html += `<td style="font-size:13px;">${catatan ? catatan.substring(0, 50) + '...' : '-'}</td>`;
       }
 
       if (tableName === 'akhir') {
-        let statusBadge = 'bg-gray-100 text-gray-800';
-        if (status === 'Lulus') statusBadge = 'bg-green-100 text-green-800';
-        if (status === 'UntukTP') statusBadge = 'bg-purple-100 text-purple-800';
-        html += `<td class="py-2 px-2"><span class="px-2 py-1 rounded text-xs ${statusBadge}">${status}</span></td>`;
+        let statusBadge = 'st-lain';
+        if (status === 'Lulus') statusBadge = 'st-lulus';
+        if (status === 'UntukTP') statusBadge = 'st-untuktp';
+        html += `<td><span class="p-badge ${statusBadge}">${status}</span></td>`;
       }
 
-      html += `<td class="py-2 px-2 text-right">`;
+      html += `<td class="p-actions">`;
 
       // Action buttons based on table
       if (tableName === 'baru') {
         html += `
-          <button class="peg-view px-2 py-1 text-xs border rounded mr-1 hover:bg-gray-100" data-id="${reqId}">
+          <button class="peg-view p-btn sm" data-id="${reqId}" title="Lihat">
             <i class="fas fa-eye"></i>
           </button>
-          <button class="peg-query px-2 py-1 text-xs bg-yellow-400 text-yellow-900 rounded mr-1 hover:bg-yellow-500" data-id="${reqId}">
+          <button class="peg-query p-btn mustard sm" data-id="${reqId}">
             <i class="fas fa-question-circle"></i> Query
           </button>
-          <button class="peg-sahkan px-2 py-1 text-xs bg-green-600 text-white rounded hover:bg-green-700" data-id="${reqId}">
+          <button class="peg-sahkan p-btn green sm" data-id="${reqId}">
             <i class="fas fa-check"></i> Sahkan
           </button>
         `;
       } else if (tableName === 'query') {
         html += `
-          <button class="peg-view px-2 py-1 text-xs border rounded hover:bg-gray-100" data-id="${reqId}">
+          <button class="peg-view p-btn sm" data-id="${reqId}">
             <i class="fas fa-eye"></i> Lihat
           </button>
         `;
       } else if (tableName === 'akhir') {
         html += `
-          <button class="peg-view px-2 py-1 text-xs border rounded hover:bg-gray-100" data-id="${reqId}">
+          <button class="peg-view p-btn sm" data-id="${reqId}">
             <i class="fas fa-eye"></i> Lihat
           </button>
         `;
@@ -280,122 +279,127 @@ const PegawaiUI = {
     const app = res.data;
 
     const modalHTML = `
-      <div id="detail-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4" style="z-index: 9999;">
-        <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-          <div class="p-6">
-            <div class="flex justify-between items-center mb-4 pb-3 border-b">
-              <h3 class="text-lg font-semibold">Butiran Permohonan</h3>
-              <button id="close-detail" class="text-gray-500 hover:text-gray-700">
-                <i class="fas fa-times text-xl"></i>
-              </button>
-            </div>
+      <div id="detail-modal" class="p-modal-backdrop">
+        <div class="p-modal wide">
+          <div class="p-modal-head">
+            <h3>Butiran Permohonan</h3>
+            <button id="close-detail" class="p-modal-close">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="p-modal-body">
 
             <!-- Maklumat Asas -->
-            <div class="grid grid-cols-2 gap-4 mb-4">
+            <div class="p-box">
               <div>
-                <p class="text-sm text-gray-600">ReqID</p>
-                <p class="font-semibold">${app.ReqID || '-'}</p>
+                <p class="p-k">ReqID</p>
+                <p class="p-v">${app.ReqID || '-'}</p>
               </div>
               <div>
-                <p class="text-sm text-gray-600">Status</p>
-                <p class="font-semibold">${app.Status || '-'}</p>
+                <p class="p-k">Status</p>
+                <p class="p-v">${app.Status || '-'}</p>
               </div>
               <div>
-                <p class="text-sm text-gray-600">Kod Sekolah</p>
-                <p class="font-semibold">${app.KodSekolah || '-'}</p>
+                <p class="p-k">Kod Sekolah</p>
+                <p class="p-v">${app.KodSekolah || '-'}</p>
               </div>
               <div>
-                <p class="text-sm text-gray-600">Nama Sekolah</p>
-                <p class="font-semibold">${app.NamaSekolah || '-'}</p>
+                <p class="p-k">Nama Sekolah</p>
+                <p class="p-v">${app.NamaSekolah || '-'}</p>
               </div>
               <div>
-                <p class="text-sm text-gray-600">Daerah</p>
-                <p class="font-semibold">${app.Daerah || '-'}</p>
+                <p class="p-k">Daerah</p>
+                <p class="p-v">${app.Daerah || '-'}</p>
               </div>
               <div>
-                <p class="text-sm text-gray-600">Kategori</p>
-                <p class="font-semibold">${app.Kategori || '-'}</p>
+                <p class="p-k">Kategori</p>
+                <p class="p-v">${app.Kategori || '-'}</p>
               </div>
             </div>
 
             <!-- Maklumat MAT dengan FORMAT MALAY -->
-            <div class="grid grid-cols-2 gap-4 mb-4 p-4 bg-blue-50 rounded-lg">
+            <div class="p-box blue">
               <div>
-                <p class="text-sm text-gray-600">Tarikh Permohonan</p>
-                <p class="font-semibold">${Util.formatMalayDate(app.TarikhPermohonan)}</p>
+                <p class="p-k">Tarikh Permohonan</p>
+                <p class="p-v">${Util.formatMalayDate(app.TarikhPermohonan)}</p>
               </div>
               <div>
-                <p class="text-sm text-gray-600">Tarikh MAT</p>
-                <p class="font-semibold">${Util.formatMalayDate(app.TarikhMAT)} (${Util.formatMalayDay(app.TarikhMAT)})</p>
+                <p class="p-k">Tarikh MAT</p>
+                <p class="p-v">${Util.formatMalayDate(app.TarikhMAT)} (${Util.formatMalayDay(app.TarikhMAT)})</p>
               </div>
               <div>
-                <p class="text-sm text-gray-600">Masa MAT</p>
-                <p class="font-semibold">${Util.formatMalayTime(app.MasaMAT)}</p>
+                <p class="p-k">Masa MAT</p>
+                <p class="p-v">${Util.formatMalayTime(app.MasaMAT)}</p>
               </div>
               <div>
-                <p class="text-sm text-gray-600">Tempat MAT</p>
-                <p class="font-semibold">${app.TempatMAT || '-'}</p>
+                <p class="p-k">Tempat MAT</p>
+                <p class="p-v">${app.TempatMAT || '-'}</p>
               </div>
             </div>
 
             <!-- Maklumat Perasmi -->
-            <div class="grid grid-cols-2 gap-4 mb-4">
-              <div class="col-span-2">
-                <p class="text-sm text-gray-600">Nama Perasmi</p>
-                <p class="font-semibold">${app.NamaPerasmi || '-'}</p>
+            <div class="p-box">
+              <div>
+                <p class="p-k">Nama Perasmi</p>
+                <p class="p-v">${app.NamaPerasmi || '-'}</p>
               </div>
-              <div class="col-span-2">
-                <p class="text-sm text-gray-600">Jawatan Perasmi</p>
-                <p class="font-semibold">${app.JawatanPerasmi || '-'}</p>
+              <div>
+                <p class="p-k">Jawatan Perasmi</p>
+                <p class="p-v">${app.JawatanPerasmi || '-'}</p>
               </div>
             </div>
+
             <!-- Dokumen Permohonan -->
-            <div class="mt-4 pt-3 border-t">
-              <h4 class="font-semibold mb-2">Dokumen Permohonan</h4>
-              <div class="space-y-1">
-                ${app.FileSuratPermohonan ? `<div><a href="${app.FileSuratPermohonan}" target="_blank" class="text-blue-600 hover:underline"><i class="fas fa-file-pdf"></i> Surat Permohonan</a></div>` : ''}
-                ${app.FileBorangPermohonan ? `<div><a href="${app.FileBorangPermohonan}" target="_blank" class="text-blue-600 hover:underline"><i class="fas fa-file-pdf"></i> Borang Permohonan</a></div>` : ''}
-                ${app.FileMinitMesyJK ? `<div><a href="${app.FileMinitMesyJK}" target="_blank" class="text-blue-600 hover:underline"><i class="fas fa-file-pdf"></i> Minit Mesyuarat JK</a></div>` : ''}
-                ${app.FileKertasCadangan ? `<div><a href="${app.FileKertasCadangan}" target="_blank" class="text-blue-600 hover:underline"><i class="fas fa-file-pdf"></i> Kertas Cadangan</a></div>` : ''}
+            <div>
+              <p class="p-eyebrow" style="margin-bottom:10px;">Dokumen Permohonan</p>
+              <div class="p-doclinks">
+                ${app.FileSuratPermohonan ? `<a href="${app.FileSuratPermohonan}" target="_blank" class="p-doclink"><span class="p-pdf">PDF</span> Surat Permohonan</a>` : ''}
+                ${app.FileBorangPermohonan ? `<a href="${app.FileBorangPermohonan}" target="_blank" class="p-doclink"><span class="p-pdf">PDF</span> Borang Permohonan</a>` : ''}
+                ${app.FileMinitMesyJK ? `<a href="${app.FileMinitMesyJK}" target="_blank" class="p-doclink"><span class="p-pdf">PDF</span> Minit Mesyuarat JK</a>` : ''}
+                ${app.FileKertasCadangan ? `<a href="${app.FileKertasCadangan}" target="_blank" class="p-doclink"><span class="p-pdf">PDF</span> Kertas Cadangan</a>` : ''}
               </div>
             </div>
 
             <!-- Surat Kelulusan (if exists) -->
             ${app.SuratKelulusan ? `
-            <div class="mt-4 p-4 bg-green-50 border-2 border-green-300 rounded-lg">
-              <h4 class="font-bold text-green-800 mb-3 flex items-center gap-2">
-                <i class="fas fa-check-circle"></i>
-                Surat Kelulusan
-              </h4>
-              <a href="${app.SuratKelulusan}" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
-                <i class="fas fa-file-pdf"></i>
-                Lihat / Muat Turun Surat Kelulusan
-              </a>
+            <div class="p-alert green">
+              <i class="fas fa-check-circle"></i>
+              <div>
+                <strong>Surat Kelulusan</strong>
+                <div style="margin-top:10px;">
+                  <a href="${app.SuratKelulusan}" target="_blank" class="p-btn green sm">
+                    <i class="fas fa-file-pdf"></i> Lihat / Muat Turun Surat Kelulusan
+                  </a>
+                </div>
+              </div>
             </div>
             ` : ''}
 
             <!-- Query Alert (if status Query) -->
             ${app.Status === 'Query' && app.CatatanQuery ? `
-            <div class="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded">
-              <div class="font-semibold text-sm mb-1">Catatan Query:</div>
-              <p class="text-sm">${app.CatatanQuery}</p>
+            <div class="p-alert" style="background:#FFF3CF;">
+              <i class="fas fa-exclamation-triangle"></i>
+              <div>
+                <strong>Catatan Query:</strong>
+                <p style="margin:4px 0 0;">${app.CatatanQuery}</p>
+              </div>
             </div>
             ` : ''}
             <!-- Catatan Sekolah (if exists) -->
             ${app.CatatanSekolah ? `
-            <div class="mt-4 p-3 bg-blue-50 border border-blue-200 rounded">
-              <div class="font-semibold text-sm mb-1 flex items-center gap-2">
-                <i class="fas fa-school text-blue-600"></i>
-                Catatan Balasan Sekolah:
+            <div class="p-alert blue">
+              <i class="fas fa-school"></i>
+              <div>
+                <strong>Catatan Balasan Sekolah:</strong>
+                <p style="margin:4px 0 0; white-space:pre-wrap;">${app.CatatanSekolah}</p>
               </div>
-              <p class="text-sm whitespace-pre-wrap">${app.CatatanSekolah}</p>
             </div>
             ` : ''}
+          </div>
 
-            <!-- Close Button -->
-            <div class="mt-6 pt-3 border-t text-right">
-              <button id="close-detail-btn" class="px-4 py-2 border rounded hover:bg-gray-50">Tutup</button>
-            </div>
+          <!-- Close Button -->
+          <div class="p-modal-foot">
+            <button id="close-detail-btn" class="p-btn">Tutup</button>
           </div>
         </div>
       </div>
@@ -413,25 +417,26 @@ const PegawaiUI = {
 
   openQueryModal: function (reqId) {
     const modalHTML = `
-      <div id="query-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4" style="z-index: 99999;">
-        <div class="bg-white rounded-lg shadow-lg max-w-lg w-full p-6">
-          <div class="flex justify-between items-center mb-4 pb-3 border-b">
-            <h3 class="text-lg font-semibold">Tandakan Query</h3>
-            <button id="close-query" class="text-gray-500 hover:text-gray-700">
-              <i class="fas fa-times text-xl"></i>
+      <div id="query-modal" class="p-modal-backdrop" style="z-index: 99999;">
+        <div class="p-modal">
+          <div class="p-modal-head" style="background:var(--mustard); color:var(--ink);">
+            <h3>Tandakan Query</h3>
+            <button id="close-query" class="p-modal-close" style="border-color:var(--ink); color:var(--ink);">
+              <i class="fas fa-times"></i>
             </button>
           </div>
 
           <form id="query-form">
-          
-            <div class="mb-4">
-              <label class="block text-sm font-medium mb-1">Catatan Query <span class="text-red-600">*</span></label>
-              <textarea id="query-note" rows="4" required class="w-full border rounded px-3 py-2" placeholder="Nyatakan dengan jelas apa yang perlu diperbetulkan oleh sekolah..."></textarea>
+            <div class="p-modal-body">
+              <div>
+                <label>Catatan Query <span class="p-req">*</span></label>
+                <textarea id="query-note" rows="4" required placeholder="Nyatakan dengan jelas apa yang perlu diperbetulkan oleh sekolah..."></textarea>
+              </div>
             </div>
 
-            <div class="flex gap-2">
-              <button type="button" id="cancel-query" class="flex-1 px-4 py-2 border rounded hover:bg-gray-50">Batal</button>
-              <button type="submit" class="flex-1 px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600">
+            <div class="p-modal-foot">
+              <button type="button" id="cancel-query" class="p-btn">Batal</button>
+              <button type="submit" class="p-btn mustard">
                 <i class="fas fa-question-circle"></i> Hantar Query
               </button>
             </div>
@@ -486,44 +491,44 @@ const PegawaiUI = {
 
   openSahkanModal: function (reqId) {
     const modalHTML = `
-      <div id="sahkan-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4" style="z-index: 99999;">
-        <div class="bg-white rounded-lg shadow-lg max-w-lg w-full p-6">
-          <div class="flex justify-between items-center mb-4 pb-3 border-b">
-            <h3 class="text-lg font-semibold">Sahkan Permohonan</h3>
-            <button id="close-sahkan" class="text-gray-500 hover:text-gray-700">
-              <i class="fas fa-times text-xl"></i>
+      <div id="sahkan-modal" class="p-modal-backdrop" style="z-index: 99999;">
+        <div class="p-modal">
+          <div class="p-modal-head" style="background:var(--green);">
+            <h3>Sahkan Permohonan</h3>
+            <button id="close-sahkan" class="p-modal-close">
+              <i class="fas fa-times"></i>
             </button>
           </div>
 
-          <div class="alert alert-info mb-4" style="background: #DBEAFE; border: 1px solid #3B82F6; padding: 12px; border-radius: 6px;">
-            <i class="fas fa-info-circle" style="color: #1D4ED8;"></i>
-            <span style="color: #1E40AF;">Sila masukkan maklumat surat untuk dihantar ke TP.</span>
-          </div>
-
           <form id="sahkan-form">
-            <div class="space-y-3">
-              <div>
-                <label class="block text-sm font-medium mb-1">Jilid <span class="text-red-600">*</span></label>
-                <input type="text" id="sahkan-jilid" required class="w-full border rounded px-3 py-2" placeholder="Contoh: 1/2025">
+            <div class="p-modal-body">
+              <div class="p-alert blue">
+                <i class="fas fa-info-circle"></i>
+                <div>Sila masukkan maklumat surat untuk dihantar ke TP.</div>
               </div>
 
               <div>
-                <label class="block text-sm font-medium mb-1">Bil Surat <span class="text-red-600">*</span></label>
-                <input type="text" id="sahkan-bilsurat" required class="w-full border rounded px-3 py-2" placeholder="Contoh: JPNP.SPS.600-1/1/2(25)">
+                <label>Jilid <span class="p-req">*</span></label>
+                <input type="text" id="sahkan-jilid" required placeholder="Contoh: 1/2025">
               </div>
 
               <div>
-                <label class="block text-sm font-medium mb-1">Tarikh Surat <span class="text-red-600">*</span></label>
-                <input type="date" id="sahkan-tarikh" required class="w-full border rounded px-3 py-2">
+                <label>Bil Surat <span class="p-req">*</span></label>
+                <input type="text" id="sahkan-bilsurat" required placeholder="Contoh: JPNP.SPS.600-1/1/2(25)">
+              </div>
+
+              <div>
+                <label>Tarikh Surat <span class="p-req">*</span></label>
+                <input type="date" id="sahkan-tarikh" required>
               </div>
             </div>
 
-            <div class="mt-4 pt-3 border-t flex gap-2">
-              <button type="button" id="cancel-sahkan" class="flex-1 px-4 py-2 border rounded hover:bg-gray-50">
+            <div class="p-modal-foot">
+              <button type="button" id="cancel-sahkan" class="p-btn">
                 Batal
               </button>
-              <button type="submit" class="flex-1 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
-                <i class="fas fa-check"></i> Sahkan & Hantar ke TP
+              <button type="submit" class="p-btn green">
+                <i class="fas fa-check"></i> Sahkan &amp; Hantar ke TP
               </button>
             </div>
           </form>

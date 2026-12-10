@@ -9,27 +9,23 @@ const SemakUI = {
 
   renderForm: function () {
     document.getElementById("semak-container").innerHTML = `
-      <div class="space-y-4">
-        <div class="bg-white p-6 rounded-lg shadow-sm">
-          <h3 class="font-semibold text-lg mb-4 flex items-center gap-2">
-            <i class="fas fa-search text-blue-600"></i>
-            Semak Status Permohonan
-          </h3>
-          
-          <div class="mb-4">
-            <label class="block text-sm font-medium mb-2">Kod Sekolah <span class="text-red-500">*</span></label>
-            <input id="semak-kod" type="text" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500" 
-                   placeholder="Contoh: CBA0001" maxlength="7" style="text-transform: uppercase;">
-            <p class="text-xs text-gray-600 mt-1">Masukkan kod sekolah anda untuk semak status permohonan terkini</p>
+      <div>
+        <section class="p-card">
+          <div class="p-sec alt"><span class="p-num"><i class="fas fa-search" style="font-size: 12px;"></i></span><h3>Semak Status Permohonan</h3></div>
+          <div class="p-body" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end;">
+            <div style="flex: 1 1 320px;">
+              <label for="semak-kod">Kod Sekolah <span class="p-req">*</span></label>
+              <input id="semak-kod" type="text" placeholder="Contoh: CBA0001" maxlength="7" style="text-transform: uppercase; font-weight: 700; letter-spacing: 2px;">
+              <p class="p-hint">Masukkan kod sekolah anda untuk semak status permohonan terkini</p>
+            </div>
+            <button id="btn-semak" type="button" class="p-btn navy" style="margin-bottom: 26px;">
+              <i class="fas fa-search"></i>
+              Semak Status
+            </button>
           </div>
+        </section>
 
-          <button id="btn-semak" class="w-full btn-primary px-6 py-3 rounded-lg font-semibold flex items-center justify-center gap-2 bg-blue-600 text-white hover:bg-blue-700">
-            <i class="fas fa-search"></i>
-            Semak Status
-          </button>
-        </div>
-
-        <div id="semak-result"></div>
+        <div id="semak-result" style="margin-top: 24px;"></div>
       </div>
     `;
 
@@ -60,10 +56,10 @@ const SemakUI = {
 
       if (!res.ok) {
         document.getElementById("semak-result").innerHTML = `
-          <div class="bg-red-50 border-2 border-red-300 rounded-lg p-6 text-center">
-            <i class="fas fa-exclamation-circle text-red-500 text-4xl mb-3"></i>
-            <h4 class="font-bold text-red-800 mb-2">Tiada Rekod Dijumpai</h4>
-            <p class="text-red-700">${res.message || 'Kod sekolah tidak dijumpai dalam sistem.'}</p>
+          <div class="p-alert red" style="flex-direction: column; align-items: center; text-align: center; padding: 28px;">
+            <i class="fas fa-exclamation-circle" style="font-size: 36px; color: var(--red);"></i>
+            <h4 style="margin: 8px 0 4px; color: var(--red);">Tiada Rekod Dijumpai</h4>
+            <p style="margin: 0;">${res.message || 'Kod sekolah tidak dijumpai dalam sistem.'}</p>
           </div>
         `;
         return;
@@ -77,119 +73,55 @@ const SemakUI = {
   },
 
   renderResult: function (data) {
-    const statusColor = {
-      'Baru': 'bg-blue-100 text-blue-800 border-blue-300',
-      'Query': 'bg-yellow-100 text-yellow-800 border-yellow-300',
-      'UntukTP': 'bg-purple-100 text-purple-800 border-purple-300',
-      'Lulus': 'bg-green-100 text-green-800 border-green-300',
-      'Selesai': 'bg-gray-100 text-gray-800 border-gray-300'
-    };
-
-    const statusClass = statusColor[data.Status] || 'bg-gray-100 text-gray-800 border-gray-300';
+    const statusClass = {
+      'Baru': 'st-baru',
+      'Query': 'st-query',
+      'UntukTP': 'st-untuktp',
+      'Lulus': 'st-lulus',
+      'Selesai': 'st-selesai'
+    }[data.Status] || 'st-lain';
 
     let html = `
-      <div class="bg-white rounded-lg shadow-sm border-2 border-gray-200 overflow-hidden">
+      <section class="p-card">
         <!-- Header Section -->
-        <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-6 text-white">
-          <div class="flex items-center gap-3 mb-2">
-            <i class="fas fa-clipboard-check text-3xl"></i>
-            <h3 class="text-2xl font-bold">Status Permohonan</h3>
+        <div style="background: var(--navy); color: var(--card); padding: 22px 28px; border-bottom: 2px solid var(--ink); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;">
+          <div>
+            <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--blue-soft);">Status Permohonan</p>
+            <p style="margin: 4px 0 0; font-family: var(--font-head); font-weight: 900; font-size: 30px;">${data.ReqID || '-'}</p>
           </div>
-          <p class="text-blue-100">Maklumat permohonan MAT PIBG anda</p>
+          <span class="p-badge lg ${statusClass}">${data.Status}</span>
         </div>
 
         <!-- Content Section -->
-        <div class="p-6">
-          <!-- Status Badge -->
-          <div class="mb-6 text-center">
-            <span class="inline-block px-6 py-3 rounded-full text-lg font-bold border-2 ${statusClass}">
-              ${data.Status}
-            </span>
+        <div class="p-body" style="display: flex; flex-direction: column; gap: 18px;">
+
+          <div class="p-box">
+            <div><p class="p-k">Kod Sekolah</p><p class="p-v">${data.KodSekolah || '-'}</p></div>
+            <div class="span2"><p class="p-k">Nama Sekolah</p><p class="p-v">${data.NamaSekolah || '-'}</p></div>
+            <div><p class="p-k">Daerah</p><p class="p-v">${data.Daerah || '-'}</p></div>
+            <div><p class="p-k">Kategori</p><p class="p-v">${data.Kategori || '-'}</p></div>
           </div>
 
-          <!-- ID & School Info -->
-          <div class="grid md:grid-cols-2 gap-4 mb-6 p-4 bg-gray-50 rounded-lg">
-            <div>
-              <p class="text-sm text-gray-600">ID Permohonan</p>
-              <p class="font-bold text-xl text-blue-600">${data.ReqID || '-'}</p>
-            </div>
-            <div>
-              <p class="text-sm text-gray-600">Kod Sekolah</p>
-              <p class="font-bold text-xl">${data.KodSekolah || '-'}</p>
-            </div>
-            <div class="md:col-span-2">
-              <p class="text-sm text-gray-600">Nama Sekolah</p>
-              <p class="font-semibold text-lg">${data.NamaSekolah || '-'}</p>
-            </div>
-            <div>
-              <p class="text-sm text-gray-600">Daerah</p>
-              <p class="font-semibold">${data.Daerah || '-'}</p>
-            </div>
-            <div>
-              <p class="text-sm text-gray-600">Kategori</p>
-              <p class="font-semibold">${data.Kategori || '-'}</p>
-            </div>
+          <div class="p-box blue">
+            <div><p class="p-k">Tarikh Permohonan</p><p class="p-v">${Util.formatMalayDate(data.TarikhPermohonan)}</p></div>
+            <div><p class="p-k">Tarikh MAT</p><p class="p-v">${Util.formatMalayDate(data.TarikhMAT)} (${Util.formatMalayDay(data.TarikhMAT)})</p></div>
+            <div><p class="p-k">Masa MAT</p><p class="p-v">${Util.formatMalayTime(Util.normalizeTime(data.MasaMAT))}</p></div>
+            <div><p class="p-k">Tempat MAT</p><p class="p-v">${data.TempatMAT || '-'}</p></div>
           </div>
 
-          <!-- MAT Info with MALAY FORMAT -->
-          <div class="grid md:grid-cols-2 gap-4 mb-6 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
-            <div>
-              <p class="text-sm text-gray-600">Tarikh Permohonan</p>
-              <p class="font-semibold">${Util.formatMalayDate(data.TarikhPermohonan)}</p>
-            </div>
-            <div>
-              <p class="text-sm text-gray-600">Tarikh MAT</p>
-              <p class="font-semibold">${Util.formatMalayDate(data.TarikhMAT)} (${Util.formatMalayDay(data.TarikhMAT)})</p>
-            </div>
-            <div>
-              <p class="text-sm text-gray-600">Masa MAT</p>
-              <p class="font-semibold">${Util.formatMalayTime(Util.normalizeTime(data.MasaMAT))}</p>
-            </div>
-            <div>
-              <p class="text-sm text-gray-600">Tempat MAT</p>
-              <p class="font-semibold">${data.TempatMAT || '-'}</p>
-            </div>
-          </div>
-
-          <!-- Perasmi Info -->
-          <div class="grid md:grid-cols-2 gap-4 mb-6">
-            <div>
-              <p class="text-sm text-gray-600">Nama Perasmi</p>
-              <p class="font-semibold">${data.NamaPerasmi || '-'}</p>
-            </div>
-            <div>
-              <p class="text-sm text-gray-600">Jawatan Perasmi</p>
-              <p class="font-semibold">${data.JawatanPerasmi || '-'}</p>
-            </div>
+          <div class="p-box">
+            <div><p class="p-k">Nama Perasmi</p><p class="p-v">${data.NamaPerasmi || '-'}</p></div>
+            <div><p class="p-k">Jawatan Perasmi</p><p class="p-v">${data.JawatanPerasmi || '-'}</p></div>
           </div>
 
           <!-- Documents -->
-          <div class="mb-6 p-4 bg-gray-50 rounded-lg">
-            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
-              <i class="fas fa-file-pdf text-red-600"></i>
-              Dokumen Permohonan
-            </h4>
-            <div class="space-y-2">
-              ${data.FileSuratPermohonan ? `
-              <a href="${data.FileSuratPermohonan}" target="_blank" class="flex items-center gap-2 text-blue-600 hover:text-blue-800 hover:underline">
-                <i class="fas fa-file-pdf"></i>
-                <span>Surat Permohonan</span>
-              </a>` : ''}
-              ${data.FileBorangPermohonan ? `
-              <a href="${data.FileBorangPermohonan}" target="_blank" class="flex items-center gap-2 text-blue-600 hover:text-blue-800 hover:underline">
-                <i class="fas fa-file-pdf"></i>
-                <span>Borang Permohonan</span>
-              </a>` : ''}
-              ${data.FileMinitMesyJK ? `
-              <a href="${data.FileMinitMesyJK}" target="_blank" class="flex items-center gap-2 text-blue-600 hover:text-blue-800 hover:underline">
-                <i class="fas fa-file-pdf"></i>
-                <span>Minit Mesyuarat JK</span>
-              </a>` : ''}
-              ${data.FileKertasCadangan ? `
-              <a href="${data.FileKertasCadangan}" target="_blank" class="flex items-center gap-2 text-blue-600 hover:text-blue-800 hover:underline">
-                <i class="fas fa-file-pdf"></i>
-                <span>Kertas Cadangan</span>
-              </a>` : ''}
+          <div>
+            <h4 style="margin: 0 0 12px;">Dokumen Permohonan</h4>
+            <div class="p-doclinks">
+              ${data.FileSuratPermohonan ? `<a href="${data.FileSuratPermohonan}" target="_blank" class="p-doclink"><span class="p-pdf">PDF</span>Surat Permohonan</a>` : ''}
+              ${data.FileBorangPermohonan ? `<a href="${data.FileBorangPermohonan}" target="_blank" class="p-doclink"><span class="p-pdf">PDF</span>Borang Permohonan</a>` : ''}
+              ${data.FileMinitMesyJK ? `<a href="${data.FileMinitMesyJK}" target="_blank" class="p-doclink"><span class="p-pdf">PDF</span>Minit Mesyuarat JK</a>` : ''}
+              ${data.FileKertasCadangan ? `<a href="${data.FileKertasCadangan}" target="_blank" class="p-doclink"><span class="p-pdf">PDF</span>Kertas Cadangan</a>` : ''}
             </div>
           </div>
     `;
@@ -197,31 +129,17 @@ const SemakUI = {
     // Query Alert
     if (data.Status === 'Query' && data.CatatanQuery) {
       html += `
-          <div class="mb-6 p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded-lg">
-            <div class="flex items-start gap-3">
-              <i class="fas fa-exclamation-triangle text-yellow-600 text-2xl mt-1"></i>
-              <div class="flex-1">
-                <h4 class="font-bold text-yellow-800 mb-2">Permohonan Perlu Tindakan Segera</h4>
-                <p class="text-sm text-yellow-900 mb-3">${data.CatatanQuery}</p>
-                
-                <div class="mt-4 p-4 bg-blue-50 border-2 border-blue-300 rounded-lg">
-                  <div class="flex items-start gap-3">
-                    <i class="fas fa-info-circle text-blue-600 text-xl flex-shrink-0 mt-1"></i>
-                    <div>
-                      <h5 class="font-semibold text-blue-900 mb-2">Cara Mengemas Kini Dokumen</h5>
-                      <p class="text-sm text-blue-800 mb-2">
-                        Untuk mengemaskini dokumen permohonan yang ditandakan Query, 
-                        sila ikut langkah berikut:
-                      </p>
-                      <ol class="text-sm text-blue-800 list-decimal list-inside space-y-1 ml-2">
-                        <li>Klik pada tab <strong>"Query"</strong> di bahagian navigasi atas</li>
-                        <li>Cari permohonan anda menggunakan <strong>Kod Sekolah</strong> </li>
-                        <li>Klik butang <strong>"Respon Query"</strong> untuk muat naik dokumen baharu</li>
-                      </ol>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <div class="p-alert" style="flex-direction: column; gap: 10px;">
+            <h4 style="margin: 0;"><i class="fas fa-exclamation-triangle"></i> Permohonan Perlu Tindakan Segera</h4>
+            <p style="margin: 0;">${data.CatatanQuery}</p>
+            <div class="p-alert blue" style="flex-direction: column; gap: 6px; width: 100%;">
+              <strong><i class="fas fa-info-circle"></i> Cara Mengemas Kini Dokumen</strong>
+              <span>Untuk mengemaskini dokumen permohonan yang ditandakan Query, sila ikut langkah berikut:</span>
+              <ol style="margin: 0; padding-left: 20px; list-style: decimal;">
+                <li>Klik pada tab <strong>"Query"</strong> di bahagian navigasi atas</li>
+                <li>Cari permohonan anda menggunakan <strong>Kod Sekolah</strong></li>
+                <li>Klik butang <strong>"Respon Query"</strong> untuk muat naik dokumen baharu</li>
+              </ol>
             </div>
           </div>
       `;
@@ -229,13 +147,12 @@ const SemakUI = {
     // Surat Kelulusan (if Lulus)
     if (data.Status === 'Lulus' && data.SuratKelulusan) {
       html += `
-          <div class="mb-6 p-4 bg-green-50 border-2 border-green-300 rounded-lg">
-            <h4 class="font-bold text-green-800 mb-3 flex items-center gap-2">
-              <i class="fas fa-check-circle"></i>
-              Surat Kelulusan Tersedia
-            </h4>
-            <p class="text-sm text-gray-700 mb-3">Permohonan anda telah diluluskan. Sila muat turun surat kelulusan di bawah.</p>
-            <a href="${data.SuratKelulusan}" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+          <div class="p-alert green" style="flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 24px;">
+            <div>
+              <h4 style="margin: 0;"><i class="fas fa-check-circle"></i> Surat Kelulusan Tersedia</h4>
+              <p style="margin: 4px 0 0;">Permohonan anda telah diluluskan. Sila muat turun surat kelulusan di bawah.</p>
+            </div>
+            <a href="${data.SuratKelulusan}" target="_blank" class="p-btn green">
               <i class="fas fa-file-pdf"></i>
               Lihat / Muat Turun Surat Kelulusan
             </a>
@@ -245,7 +162,7 @@ const SemakUI = {
 
     html += `
         </div>
-      </div>
+      </section>
     `;
 
     document.getElementById("semak-result").innerHTML = html;

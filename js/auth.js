@@ -25,37 +25,27 @@ const AuthUI = {
     // ------------------------------
     getLoginHTML: function () {
         return `
-            <div class="p-6 bg-white rounded-lg shadow-md max-w-md mx-auto">
-                <div class="mb-6 text-center">
-                    <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full mb-4">
-                        <i class="fas fa-lock text-white text-2xl"></i>
-                    </div>
-                    <h3 class="font-semibold text-xl text-gray-800">Portal Pegawai</h3>
-                    <p class="text-sm text-gray-500 mt-1">Sila masukkan kata laluan anda</p>
-                </div>
-                
-                <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700 mb-2">
-                        <i class="fas fa-key text-gray-400"></i> Kata Laluan
-                    </label>
-                    <input type="password" 
-                           placeholder="Masukkan kata laluan"
-                           id="unified-password"
-                           class="border border-gray-300 rounded-lg px-4 py-3 w-full focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" />
+            <div class="login-card">
+                <div class="login-head">
+                    <div class="login-icon"><i class="fas fa-lock"></i></div>
+                    <h3>Portal Pegawai</h3>
+                    <p>Sila masukkan kata laluan anda</p>
                 </div>
 
-                <button id="unified-login-btn" 
-                        class="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white px-4 py-3 rounded-lg hover:from-blue-700 hover:to-blue-800 transition font-medium shadow-md hover:shadow-lg">
+                <div>
+                    <label for="unified-password">Kata Laluan</label>
+                    <input type="password"
+                           placeholder="Masukkan kata laluan"
+                           id="unified-password" />
+                </div>
+
+                <button id="unified-login-btn" type="button" class="p-btn navy block">
                     <i class="fas fa-sign-in-alt"></i> Log Masuk
                 </button>
 
-                <div class="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-100">
-                    <div class="flex items-start gap-2">
-                        <i class="fas fa-info-circle text-blue-600 mt-0.5"></i>
-                        <p class="text-xs text-blue-800">
-                            Sistem akan mengenal pasti peranan anda secara automatik berdasarkan kata laluan yang dimasukkan.
-                        </p>
-                    </div>
+                <div class="p-alert blue" style="font-size: 14px;">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Sistem akan mengenal pasti peranan anda (Pegawai Penyemak atau Timbalan Pengarah) secara automatik berdasarkan kata laluan yang dimasukkan.</span>
                 </div>
             </div>
         `;

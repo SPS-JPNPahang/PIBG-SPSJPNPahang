@@ -23,74 +23,32 @@ const QueryResponUI = {
     if (!container) return;
 
     container.innerHTML = `
-      <div class="max-w-4xl mx-auto">
-        
-        <!-- Header -->
-        <div class="mb-6">
-          <h2 class="text-2xl font-bold text-gray-800 mb-2">
-            <i class="fas fa-reply text-yellow-600"></i>
-            Respon Query Pegawai
-          </h2>
-          <p class="text-gray-600">
-            Kemaskini dokumen dan berikan catatan balasan untuk query daripada pegawai
-          </p>
+      <div class="p-alert blue" style="margin-bottom:24px;">
+        <i class="fas fa-info-circle"></i>
+        <div>
+          <strong>Maklumat:</strong>
+          <ul style="margin:6px 0 0 18px; list-style:disc;">
+            <li>Hanya permohonan dengan status <strong>Query</strong> boleh dikemaskini</li>
+            <li>Upload dokumen yang perlu diperbaiki sahaja (tidak wajib semua)</li>
+            <li>Tulis catatan untuk membantu pegawai fahami perubahan yang dibuat</li>
+            <li>Status akan bertukar kepada <strong>Baru</strong> selepas submit</li>
+          </ul>
         </div>
-
-        <!-- Info Alert -->
-        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
-          <div class="flex items-start">
-            <i class="fas fa-info-circle text-blue-500 mt-1 mr-3"></i>
-            <div class="text-sm text-blue-800">
-              <p class="font-semibold mb-1">Maklumat:</p>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li>Hanya permohonan dengan status <span class="font-semibold">Query</span> boleh dikemaskini</li>
-                <li>Upload dokumen yang perlu diperbaiki sahaja (tidak wajib semua)</li>
-                <li>Tulis catatan untuk membantu pegawai fahami perubahan yang dibuat</li>
-                <li>Status akan bertukar kepada <span class="font-semibold">Baru</span> selepas submit</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 1: Check Query Status -->
-        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
-          <h3 class="font-semibold text-lg mb-4 flex items-center gap-2">
-            <span class="bg-yellow-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">1</span>
-            Semak Status Query
-          </h3>
-
-          <div class="space-y-4">
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-2">
-                Kod Sekolah <span class="text-red-500">*</span>
-              </label>
-              <input
-                type="text"
-                id="qr-schoolcode"
-                placeholder="Contoh: PEA0001"
-                maxlength="7"
-                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none uppercase"
-              />
-              <p class="text-xs text-gray-500 mt-1">
-                <i class="fas fa-school"></i> 
-                Masukkan kod sekolah anda (7 aksara)
-              </p>
-            </div>
-
-            <button
-              onclick="QueryResponUI.checkQuery()"
-              class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
-            >
-              <i class="fas fa-search mr-2"></i>
-              Semak Status Query
-            </button>
-          </div>
-        </div>
-
-        <!-- Query Details (hidden initially) -->
-        <div id="qr-details" class="hidden"></div>
-
       </div>
+
+      <div class="p-card">
+        <div class="p-sec alt"><span class="p-num">1</span><h3>Semak Status Query</h3></div>
+        <div class="p-body">
+          <label>Kod Sekolah <span class="p-req">*</span></label>
+          <input type="text" id="qr-schoolcode" placeholder="Contoh: PEA0001" maxlength="7" style="text-transform:uppercase;" />
+          <p class="p-hint"><i class="fas fa-school"></i> Masukkan kod sekolah anda (7 aksara)</p>
+          <button onclick="QueryResponUI.checkQuery()" class="p-btn mustard block" style="margin-top:16px;">
+            <i class="fas fa-search"></i> Semak Status Query
+          </button>
+        </div>
+      </div>
+
+      <div id="qr-details" class="hidden"></div>
     `;
   },
 
@@ -139,145 +97,85 @@ const QueryResponUI = {
     if (!detailsDiv) return;
 
     detailsDiv.innerHTML = `
-      <div class="bg-white rounded-lg shadow-md p-6 mb-6">
-        
-        <!-- Query Alert -->
-        <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 mb-6">
-          <div class="flex items-start">
-            <i class="fas fa-exclamation-triangle text-yellow-500 text-xl mt-1 mr-3"></i>
-            <div class="flex-1">
-              <p class="font-semibold text-yellow-800 mb-2">Query dari Pegawai:</p>
-              <div class="text-sm text-yellow-900 space-y-1">
-                <p><strong>Permohonan ID:</strong> ${data.ReqID || '-'}</p>
-                <p><strong>Tarikh MAT:</strong> ${data.TarikhMAT || '-'}</p>
-                <p class="mt-3 p-3 bg-yellow-100 rounded border border-yellow-200">
-                  <strong>Catatan:</strong><br>
-                  ${data.CatatanQuery || 'Tiada catatan'}
-                </p>
+      <div class="p-card" style="margin-top:24px;">
+        <div class="p-body">
+          <div class="p-alert" style="background:#FFF3CF; margin-bottom:24px;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+                <strong>Query dari Pegawai</strong>
+                <span class="p-badge st-query">Query</span>
+              </div>
+              <div><strong>Permohonan ID:</strong> ${data.ReqID || '-'}</div>
+              <div><strong>Tarikh MAT:</strong> ${data.TarikhMAT || '-'}</div>
+              <div class="p-box" style="margin-top:12px;">
+                <div class="p-k">Catatan</div>
+                <div class="p-v">${data.CatatanQuery || 'Tiada catatan'}</div>
               </div>
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Step 2: Response Notes -->
-        <div class="mb-6">
-          <h3 class="font-semibold text-lg mb-3 flex items-center gap-2">
-            <span class="bg-yellow-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">2</span>
-            Catatan Balasan untuk Pegawai
-          </h3>
-
-          <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-3">
-            <p class="text-sm text-blue-900 flex items-start gap-2">
-              <i class="fas fa-info-circle text-blue-600 mt-0.5"></i>
-              <span>
-                Nyatakan tindakan yang telah anda ambil untuk mengatasi isu yang dibangkitkan oleh pegawai.
-              </span>
-            </p>
+      <div class="p-card">
+        <div class="p-sec"><span class="p-num">2</span><h3>Catatan Balasan untuk Pegawai</h3></div>
+        <div class="p-body">
+          <div class="p-alert blue" style="margin-bottom:12px;">
+            <i class="fas fa-info-circle"></i>
+            <div>Nyatakan tindakan yang telah anda ambil untuk mengatasi isu yang dibangkitkan oleh pegawai.</div>
           </div>
-
-          <textarea 
-            id="qr-catatan" 
-            rows="4" 
-            placeholder="Contoh: Minit Mesyuarat telah dikemaskini dengan tandatangan penuh Pengerusi dan Setiausaha. Surat Permohonan menggunakan kop surat rasmi sekolah."
-            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none resize-none"
-          ></textarea>
-          <p class="text-xs text-gray-500 mt-1">
-            <i class="fas fa-pencil-alt"></i> 
-            Optional - Bantu pegawai memahami perubahan yang dibuat
-          </p>
+          <textarea id="qr-catatan" rows="4" placeholder="Contoh: Minit Mesyuarat telah dikemaskini dengan tandatangan penuh Pengerusi dan Setiausaha. Surat Permohonan menggunakan kop surat rasmi sekolah." style="resize:none;"></textarea>
+          <p class="p-hint"><i class="fas fa-pencil-alt"></i> Optional - Bantu pegawai memahami perubahan yang dibuat</p>
         </div>
+      </div>
 
-        <!-- Step 3: Upload Files -->
-        <div class="mb-6">
-          <h3 class="font-semibold text-lg mb-3 flex items-center gap-2">
-            <span class="bg-yellow-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">3</span>
-            Muat Naik Dokumen Kemaskini
-          </h3>
-
-          <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
-            <p class="text-sm text-yellow-900 flex items-start gap-2">
-              <i class="fas fa-lightbulb text-yellow-600 mt-0.5"></i>
-              <span>
-                <strong>Hanya upload fail yang perlu dikemaskini sahaja.</strong> 
-                Fail lama akan diganti dengan fail baru yang anda upload.
-              </span>
-            </p>
+      <div class="p-card">
+        <div class="p-sec alt"><span class="p-num">3</span><h3>Muat Naik Dokumen Kemaskini</h3></div>
+        <div class="p-body">
+          <div class="p-alert" style="background:#FFF3CF; margin-bottom:16px;">
+            <i class="fas fa-lightbulb"></i>
+            <div><strong>Hanya upload fail yang perlu dikemaskini sahaja.</strong> Fail lama akan diganti dengan fail baru yang anda upload.</div>
           </div>
-
-          <div class="space-y-4">
-            <!-- Surat Permohonan -->
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-2">
-                Surat Permohonan (PDF)
-              </label>
-              <input
-                type="file"
-                id="qr-surat"
-                accept="application/pdf"
-                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-yellow-100 file:text-yellow-700 hover:file:bg-yellow-200"
-              />
+          <div>
+            <div class="p-file" style="flex-direction:row; align-items:center; gap:16px;">
+              <span class="p-docnum">01</span>
+              <div style="flex:1;">
+                <label for="qr-surat">Surat Permohonan (PDF)</label>
+                <input type="file" id="qr-surat" accept="application/pdf" />
+              </div>
             </div>
-
-            
-            <!-- Borang Permohonan -->
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-2">
-                Borang Permohonan (PDF)
-              </label>
-              <input
-                type="file"
-                id="qr-borang"
-                accept="application/pdf"
-                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-yellow-100 file:text-yellow-700 hover:file:bg-yellow-200"
-              />
+            <div class="p-file" style="flex-direction:row; align-items:center; gap:16px;">
+              <span class="p-docnum">02</span>
+              <div style="flex:1;">
+                <label for="qr-borang">Borang Permohonan (PDF)</label>
+                <input type="file" id="qr-borang" accept="application/pdf" />
+              </div>
             </div>
-
-            <!-- Minit Mesyuarat -->
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-2">
-                Minit Mesyuarat JK PIBG (PDF)
-              </label>
-              <input
-                type="file"
-                id="qr-minit"
-                accept="application/pdf"
-                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-yellow-100 file:text-yellow-700 hover:file:bg-yellow-200"
-              />
+            <div class="p-file" style="flex-direction:row; align-items:center; gap:16px;">
+              <span class="p-docnum">03</span>
+              <div style="flex:1;">
+                <label for="qr-minit">Minit Mesyuarat JK PIBG (PDF)</label>
+                <input type="file" id="qr-minit" accept="application/pdf" />
+              </div>
             </div>
-
-            <!-- Kertas Cadangan -->
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-2">
-                Kertas Cadangan (PDF)
-              </label>
-              <input
-                type="file"
-                id="qr-kertas"
-                accept="application/pdf"
-                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-yellow-100 file:text-yellow-700 hover:file:bg-yellow-200"
-              />
+            <div class="p-file" style="flex-direction:row; align-items:center; gap:16px;">
+              <span class="p-docnum">04</span>
+              <div style="flex:1;">
+                <label for="qr-kertas">Kertas Cadangan (PDF)</label>
+                <input type="file" id="qr-kertas" accept="application/pdf" />
+              </div>
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Action Buttons -->
-        <div class="flex gap-3">
-          <button
-            onclick="QueryResponUI.renderUI()"
-            class="flex-1 bg-gray-500 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
-          >
-            <i class="fas fa-times mr-2"></i>
-            Batal
-          </button>
-          <button
-            onclick="QueryResponUI.submitResponse('${data.KodSekolah}')"
-            class="flex-1 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
-          >
-            <i class="fas fa-paper-plane mr-2"></i>
-            Hantar Respons & Kemaskini
-          </button>
-        </div>
-
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:24px;">
+        <button onclick="QueryResponUI.renderUI()" class="p-btn flat" style="flex:1;">
+          <i class="fas fa-times"></i> Batal
+        </button>
+        <button onclick="QueryResponUI.submitResponse('${data.KodSekolah}')" class="p-btn green" style="flex:2;">
+          <i class="fas fa-paper-plane"></i> Hantar Respons &amp; Kemaskini
+        </button>
       </div>
     `;
 

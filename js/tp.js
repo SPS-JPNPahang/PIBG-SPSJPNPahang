@@ -18,85 +18,91 @@ const TPUI = {
         const el = document.getElementById("tp-dashboard");
 
         el.innerHTML = `
-            <div class="bg-white p-4 rounded shadow-sm">
-                
-                <div class="flex justify-between items-center mb-3">
-                    <h3 class="font-semibold">Dashboard TP</h3>
-                    <button id="tp-logout" class="px-3 py-1 bg-red-600 text-white rounded">Logout</button>
-                </div>
-
-                <!-- CONFIG PANEL -->
-                <div class="bg-blue-50 p-4 rounded-lg mb-4">
-                    <h4 class="font-semibold mb-3 flex items-center">
-                        <i class="fas fa-cog mr-2"></i>
-                        Tetapan Sistem
-                    </h4>
-                    <div class="grid md:grid-cols-2 gap-4">
+            <div class="p-card">
+                <div class="p-body">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
                         <div>
-                            <label class="block text-sm font-medium mb-1">Tarikh Mula Persekolahan</label>
-                            <input id="tp-school-start" type="date" class="border rounded px-3 py-2 w-full">
-                            <p class="text-xs text-gray-600 mt-1">Permohonan MAT mesti dalam 90 hari dari tarikh ini</p>
+                            <p class="p-eyebrow">Timbalan Pengarah</p>
+                            <h3 class="p-title" style="font-size:26px;">Dashboard TP</h3>
                         </div>
-                        <div class="flex items-end">
-                            <button id="tp-save-config" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
-                                <i class="fas fa-save mr-1"></i>
-                                Simpan Tetapan
+                        <button id="tp-logout" class="p-btn red sm"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONFIG PANEL -->
+            <div class="p-card">
+                <div class="p-sec"><span class="p-num"><i class="fas fa-cog" style="font-size: 12px;"></i></span><h3>Tetapan Sistem</h3></div>
+                <div class="p-body">
+                    <div class="p-grid" style="padding:0;">
+                        <div>
+                            <label>Tarikh Mula Persekolahan</label>
+                            <input id="tp-school-start" type="date">
+                            <p class="p-hint">Permohonan MAT mesti dalam 90 hari dari tarikh ini</p>
+                        </div>
+                        <div style="display:flex; align-items:flex-end;">
+                            <button id="tp-save-config" class="p-btn green">
+                                <i class="fas fa-save"></i> Simpan Tetapan
                             </button>
                         </div>
                     </div>
+
                     <!-- TARIKH KHAS -->
-                    <div class="mt-4 pt-3 border-t border-blue-200">
-                        <label class="block text-sm font-medium mb-1">Tarikh Khas (dibenarkan walaupun hari bekerja)</label>
-                        <div class="flex flex-wrap gap-2 items-end">
+                    <div style="margin-top:22px; padding-top:18px; border-top:2px dashed var(--ink);">
+                        <label>Tarikh Khas (dibenarkan walaupun hari bekerja)</label>
+                        <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;">
                             <div>
-                                <span class="block text-xs text-gray-600">Tarikh Mula</span>
-                                <input id="tp-ov-start" type="date" class="border rounded px-3 py-2">
+                                <span class="p-hint" style="display:block; margin:0 0 4px;">Tarikh Mula</span>
+                                <input id="tp-ov-start" type="date">
                             </div>
                             <div>
-                                <span class="block text-xs text-gray-600">Tarikh Akhir</span>
-                                <input id="tp-ov-end" type="date" class="border rounded px-3 py-2">
+                                <span class="p-hint" style="display:block; margin:0 0 4px;">Tarikh Akhir</span>
+                                <input id="tp-ov-end" type="date">
                             </div>
-                            <button id="tp-ov-add" type="button" class="px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
-                                <i class="fas fa-plus mr-1"></i> Tambah
+                            <button id="tp-ov-add" type="button" class="p-btn navy">
+                                <i class="fas fa-plus"></i> Tambah
                             </button>
                         </div>
-                        <div id="tp-ov-list" class="mt-2 text-sm"></div>
-                        <p class="text-xs text-gray-600 mt-1">Tekan <strong>Simpan Tetapan</strong> selepas tambah/padam tarikh khas.</p>
+                        <div id="tp-ov-list" style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;"></div>
+                        <p class="p-hint">Tekan <strong>Simpan Tetapan</strong> selepas tambah/padam tarikh khas.</p>
                     </div>
-                    <div id="tp-config-status" class="mt-2 text-sm"></div>
+                    <div id="tp-config-status" style="margin-top:12px;"></div>
                 </div>
+            </div>
 
-                <!-- ACTION BUTTONS -->
-                <div class="mb-3">
-                    <button id="tp-refresh" class="px-3 py-1 border rounded hover:bg-gray-100">
-                        <i class="fas fa-sync mr-1"></i>
-                        Refresh
-                    </button>
-                   <button id="tp-select-all" class="ml-2 px-3 py-1 border rounded hover:bg-gray-100">
-                        <i class="fas fa-check-square mr-1"></i>
-                        Pilih Semua
-                    </button>
-                    <button id="tp-approve" class="ml-2 px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700">
-                        <i class="fas fa-check mr-1"></i>
-                        Luluskan Terpilih
-                    </button>
-                </div>
+            <!-- SENARAI KELULUSAN -->
+            <div class="p-card">
+                <div class="p-sec alt"><span class="p-num"><i class="fas fa-stamp" style="font-size: 12px;"></i></span><h3>Senarai Untuk Kelulusan</h3></div>
+                <div class="p-body">
+                    <!-- ACTION BUTTONS -->
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+                        <button id="tp-refresh" class="p-btn sm">
+                            <i class="fas fa-sync"></i> Refresh
+                        </button>
+                        <button id="tp-select-all" class="p-btn sm">
+                            <i class="fas fa-check-square mr-1"></i> Pilih Semua
+                        </button>
+                        <button id="tp-approve" class="p-btn green sm">
+                            <i class="fas fa-check"></i> Luluskan Terpilih
+                        </button>
+                    </div>
 
-                <!-- TABLE -->
-                <div class="overflow-x-auto">
-                    <table class="w-full text-sm border-collapse">
-                        <thead>
-                            <tr class="text-left border-b bg-gray-50">
-                                <th class="py-2 px-2">Pilih</th>
-                                <th class="py-2 px-2">ReqID</th>
-                                <th class="py-2 px-2">Sekolah</th>
-                                <th class="py-2 px-2">Tarikh MAT</th>
-                                <th class="py-2 px-2">Status</th>
-                                <th class="py-2 px-2">Dokumen</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tp-list"></tbody>
-                    </table>
+                    <!-- TABLE -->
+                    <div class="p-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Pilih</th>
+                                    <th>ReqID</th>
+                                    <th>Sekolah</th>
+                                    <th>Tarikh MAT</th>
+                                    <th>Status</th>
+                                    <th>Dokumen</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tp-list"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         `;
@@ -143,10 +149,10 @@ const TPUI = {
             if (res.ok && res.value) {
                 document.getElementById('tp-school-start').value = res.value;
                 document.getElementById('tp-config-status').innerHTML = 
-                    '<span class="text-green-600"><i class="fas fa-check-circle"></i> Tarikh semasa: ' + res.value + '</span>';
+                    '<span class="p-chip green"><i class="fas fa-check-circle"></i> Tarikh semasa: ' + res.value + '</span>';
             } else {
                 document.getElementById('tp-config-status').innerHTML = 
-                                        '<span class="text-gray-600"><i class="fas fa-info-circle"></i> Tiada tarikh ditetapkan</span>';
+                                        '<span class="p-chip"><i class="fas fa-info-circle"></i> Tiada tarikh ditetapkan</span>';
             }
 
             // Tarikh khas
@@ -197,18 +203,18 @@ const TPUI = {
         if (!el) return;
 
         if (!this.overrideRanges.length) {
-            el.innerHTML = '<span class="text-gray-600"><i class="fas fa-info-circle"></i> Tiada tarikh khas</span>';
+            el.innerHTML = '<span class="p-chip"><i class="fas fa-info-circle"></i> Tiada tarikh khas</span>';
             return;
         }
 
         el.innerHTML = this.overrideRanges.map((r, i) => `
-            <div class="flex items-center gap-2 py-1">
-                <i class="fas fa-calendar-day text-blue-600"></i>
+            <span class="p-chip blue">
+                <i class="fas fa-calendar-day"></i>
                 <span>${Util.formatMalayDate(r.start)}${r.end !== r.start ? ' – ' + Util.formatMalayDate(r.end) : ''}</span>
-                <button type="button" class="tp-ov-del px-2 text-red-600 hover:text-red-800" data-idx="${i}" title="Padam">
+                <button type="button" class="tp-ov-del p-chip-x" data-idx="${i}" title="Padam">
                     <i class="fas fa-times"></i>
                 </button>
-            </div>
+            </span>
         `).join('');
 
         el.querySelectorAll('.tp-ov-del').forEach(btn => {
@@ -259,7 +265,7 @@ const TPUI = {
         Util.toast('✓ Tetapan berjaya disimpan!', 'success');
         
         document.getElementById('tp-config-status').innerHTML = 
-            '<span class="text-green-600"><i class="fas fa-check-circle"></i> Tarikh semasa: ' + startDate + '</span>';
+            '<span class="p-chip green"><i class="fas fa-check-circle"></i> Tarikh semasa: ' + startDate + '</span>';
     },
 
     loadList: async function () {
@@ -285,7 +291,7 @@ const TPUI = {
 
         if (!data || !data.length) {
             out.innerHTML = `
-                <tr><td colspan="6" class="py-3 text-gray-600 text-center">Tiada permohonan untuk TP.</td></tr>
+                <tr><td colspan="6" class="p-empty"><i class="fas fa-inbox"></i>Tiada permohonan untuk TP.</td></tr>
             `;
             return;
         }
@@ -304,21 +310,23 @@ const TPUI = {
             const kertas = r["FileKertasCadangan"];
 
             html += `
-                <tr class="border-b hover:bg-gray-50">
-                    <td class="py-2 px-2">
-                        <input type="checkbox" class="tp-check" value="${req}">
+                <tr>
+                    <td>
+                        <input type="checkbox" class="tp-check" value="${req}" style="width:20px; height:20px; accent-color:var(--navy);">
                     </td>
-                    <td class="py-2 px-2 font-mono text-xs">${req}</td>
-                    <td class="py-2 px-2">${sekolah}</td>
-                    <td class="py-2 px-2">${Util.formatMalayDate(tarikh)}</td>
-                    <td class="py-2 px-2">
-                        <span class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded text-xs">${status}</span>
+                    <td style="font-family:monospace; font-weight:700;">${req}</td>
+                    <td style="font-weight:600;">${sekolah}</td>
+                    <td>${Util.formatMalayDate(tarikh)}</td>
+                    <td>
+                        <span class="p-badge st-untuktp">${status}</span>
                     </td>
-                    <td class="py-2 px-2">
-                        <a href="${surat}" class="text-blue-600 underline text-xs" target="_blank">Surat</a> |
-                        <a href="${borang}" class="text-blue-600 underline text-xs" target="_blank">Borang</a> |
-                        <a href="${minit}" class="text-blue-600 underline text-xs" target="_blank">Minit</a> |
-                        <a href="${kertas}" class="text-blue-600 underline text-xs" target="_blank">Kertas</a>
+                    <td>
+                        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                            <a href="${surat}" class="p-btn sm" target="_blank"><span class="p-pdf">PDF</span> Surat</a>
+                            <a href="${borang}" class="p-btn sm" target="_blank"><span class="p-pdf">PDF</span> Borang</a>
+                            <a href="${minit}" class="p-btn sm" target="_blank"><span class="p-pdf">PDF</span> Minit</a>
+                            <a href="${kertas}" class="p-btn sm" target="_blank"><span class="p-pdf">PDF</span> Kertas</a>
+                        </div>
                     </td>
                 </tr>
             `;
